@@ -16,6 +16,7 @@ import HomeScreen from "./ipad/HomeScreen";
 import AppWindow from "./apps/AppWindow";
 import SpotifyApp from "./apps/SpotifyApp";
 import type { AppId } from "@/data/content";
+import { apps } from "@/data/content";
 import ParticlesBackground from "./ParticlesBackground";
 import Spotlight from "./Spotlight";
 import ControlCenter from "./ControlCenter";
@@ -198,6 +199,22 @@ export default function IPadPage() {
     };
   }, [locked, openApp]);
 
+  // Some icons are not app windows: Kyber is its own page at /kyber, and the
+  // link apps open a new tab. Spotlight, notifications and deep links all come
+  // through here so none of them opens an empty window for those.
+  const openAppById = useCallback((id: AppId) => {
+    const app = apps.find((a) => a.id === id);
+    if (app?.route) {
+      window.location.assign(app.route);
+      return;
+    }
+    if (app?.external) {
+      window.open(app.external, "_blank", "noopener,noreferrer");
+      return;
+    }
+    setOpenApp(id);
+  }, []);
+
   // Deep links: the open app lives in the URL so back works and links are shareable
   useEffect(() => {
     const idFromHash = () =>
@@ -205,7 +222,7 @@ export default function IPadPage() {
     const apply = () => {
       const id = idFromHash();
       if (id) {
-        setOpenApp(id);
+        openAppById(id);
         setLocked(false);
       } else {
         setOpenApp(null);
@@ -218,7 +235,7 @@ export default function IPadPage() {
       window.removeEventListener("popstate", apply);
       window.removeEventListener("hashchange", apply);
     };
-  }, []);
+  }, [openAppById]);
 
   // Do not write the hash until the initial one has been read, or the first
   // render wipes an incoming deep link before it is applied.
@@ -718,7 +735,7 @@ export default function IPadPage() {
                 orientation={orientation}
                 onOpenApp={(id, origin) => {
                   setOpenOrigin(origin ?? null);
-                  setOpenApp(id);
+                  openAppById(id);
                 }}
                 locked={locked}
                 onUnlock={() => setLocked(false)}
@@ -798,7 +815,7 @@ export default function IPadPage() {
                     key={openApp}
                     appId={openApp}
                     onClose={() => setOpenApp(null)}
-                    onOpenApp={setOpenApp}
+                    onOpenApp={openAppById}
                     origin={openOrigin}
                     orientation={orientation}
                   />
@@ -921,13 +938,13 @@ export default function IPadPage() {
               <NotificationCenter
                 open={notifCenterOpen}
                 onClose={() => setNotifCenterOpen(false)}
-                onOpenApp={setOpenApp}
+                onOpenApp={openAppById}
               />
 
               <Spotlight
                 open={spotlightOpen}
                 onClose={() => setSpotlightOpen(false)}
-                onOpenApp={setOpenApp}
+                onOpenApp={openAppById}
               />
 
               <AnimatePresence>

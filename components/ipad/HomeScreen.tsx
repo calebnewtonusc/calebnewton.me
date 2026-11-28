@@ -423,7 +423,9 @@ export default function HomeScreen({
   );
 
   const handleOpen = (app: AppDef, rect?: DOMRect) => {
-    if (app.external) {
+    if (app.route) {
+      window.location.assign(app.route);
+    } else if (app.external) {
       window.open(app.external, "_blank", "noopener,noreferrer");
     } else {
       onOpenApp(app.id, rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : undefined);
@@ -795,7 +797,7 @@ export default function HomeScreen({
               <AppIcon
                 key={app.id}
                 app={app}
-                size={isLandscape ? 48 : 52}
+                size={isLandscape ? 48 : dockAppDefs.length > 6 ? 46 : 52}
                 onTap={(rect) => handleOpen(app, rect)}
                 onHold={(rect) => setHeldApp({ app, rect })}
                 showLabel={false}

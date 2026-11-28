@@ -64,10 +64,14 @@
     "Helvetica Neue", Arial, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* In @layer base so Tailwind utilities (layered) can still set margin and
+   padding. Unlayered, this reset silently zeroed every px-4 and mx-auto. */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html,
@@ -396,16 +400,18 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-a {
-  text-decoration: none;
-  color: var(--ios-blue);
-}
+@layer base {
+  a {
+    text-decoration: none;
+    color: var(--ios-blue);
+  }
 
-button {
-  cursor: pointer;
-  border: none;
-  background: none;
-  font-family: inherit;
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
 }
 
 .font-poppins {
@@ -450,4 +456,13 @@ button {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Long-scroll pages (/kyber) live outside the iPad, which locks html and body
+   to one screen. Give those pages normal document scrolling back. */
+html:has(.scroll-page),
+body:has(.scroll-page) {
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
