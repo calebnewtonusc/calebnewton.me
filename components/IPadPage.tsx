@@ -199,8 +199,8 @@ export default function IPadPage() {
     };
   }, [locked, openApp]);
 
-  // Some icons are not app windows: Kyber is its own page at /kyber, and the
-  // link apps open a new tab. Spotlight, notifications and deep links all come
+  // Some icons are not app windows: an app with a route is its own page, and
+  // the link apps open a new tab. Spotlight, notifications and deep links all come
   // through here so none of them opens an empty window for those.
   const openAppById = useCallback((id: AppId) => {
     const app = apps.find((a) => a.id === id);

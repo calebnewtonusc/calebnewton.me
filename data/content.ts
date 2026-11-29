@@ -1049,8 +1049,7 @@ export type AppId =
   | "calebgpt"
   | "bible"
   | "mentors"
-  | "calendar"
-  | "kyber";
+  | "calendar";
 
 export interface AppDef {
   id: AppId;
@@ -1150,14 +1149,6 @@ export const apps: AppDef[] = [
     gradient: ["#10A37F", "#1A7F64"],
   },
   {
-    id: "kyber",
-    name: "Kyber",
-    emoji: "K",
-    icon: "/assets/icons/kyber.png",
-    gradient: ["#0A84FF", "#0040DD"],
-    route: "/kyber",
-  },
-  {
     id: "youtube",
     name: "YouTube",
     emoji: "Y",
@@ -1223,11 +1214,9 @@ export const apps: AppDef[] = [
   },
 ];
 
-// Kyber sits in the dock, not the grid: on a phone the grid shows two icons a
-// row and does not scroll, so a 15th grid icon pushed RYM under the dock at
-// 390x844.
+// The dock holds the overflow: on a phone the grid shows two icons a row and
+// does not scroll, so a 15th grid icon pushed RYM under the dock at 390x844.
 export const dockApps: AppId[] = [
-  "kyber",
   "calendar",
   "linkedin",
   "github",

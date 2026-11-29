@@ -457,12 +457,3 @@ body {
     scroll-behavior: auto !important;
   }
 }
-
-/* Long-scroll pages (/kyber) live outside the iPad, which locks html and body
-   to one screen. Give those pages normal document scrolling back. */
-html:has(.scroll-page),
-body:has(.scroll-page) {
-  height: auto;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
