@@ -1117,7 +1117,7 @@ export const apps: AppDef[] = [
   },
   {
     id: "receipts",
-    name: "Receipts",
+    name: "Shipped",
     emoji: "R",
     gradient: ["#3A3A3C", "#1C1C1E"],
     folder: [
@@ -1322,7 +1322,7 @@ export const folderedApps: AppId[] = apps.flatMap((a) => a.folder ?? []);
 
 // The dock holds the overflow: on a phone the grid shows two icons a row and
 // does not scroll, so a 15th grid icon pushed RYM under the dock at 390x844.
-// Folders keep it under that: Receipts (the things Caleb built) takes Ideas'
+// Folders keep it under that: Shipped (the things Caleb built) takes Ideas'
 // old grid slot, In Progress (the apps mid-update) takes Health's, and Taste
 // (RYM, Letterboxd, Substack) sits in the dock.
 export const dockApps: AppId[] = [
