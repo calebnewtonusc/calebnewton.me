@@ -58,10 +58,18 @@ const THREAD: Msg[] = [
     from: "me",
     text: "When I tested it on friends, almost nobody would pay a fee per split. So we called no go until the payment flow is tested, and narrowed the pitch to the planner who fronts the money.",
   },
-  { from: "them", text: "What did you build?" },
+  { from: "them", text: "What was your role?" },
   {
     from: "me",
-    text: "The iMessage app and most of the landing page, plus the tracking behind those numbers. Team: Angie Guetta, Luke Borkowski and Joseph Edwards.",
+    text: "Pretty much everything that shipped. I built the iMessage app and the landing page, and set up the reservation tracking behind every number above.",
+  },
+  {
+    from: "me",
+    text: "I made the ads and ran the Meta campaign, and I built the launch deck we pitched from.",
+  },
+  {
+    from: "me",
+    text: "Team: Angie Guetta, Luke Borkowski and Joseph Edwards.",
   },
   { from: "me", card: "link" },
 ];
