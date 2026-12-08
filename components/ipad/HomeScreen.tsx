@@ -933,7 +933,7 @@ function UpdatingVeil({ size }: { size: number }) {
           r={r}
           fill="none"
           stroke="rgba(255,255,255,0.85)"
-          strokeWidth={2}
+          strokeWidth={Math.max(0.8, size * 0.028)}
         />
         <motion.circle
           cx={r + 3}
@@ -1068,8 +1068,10 @@ function FolderGlyph({ app, size }: { app: AppDef; size: number }) {
         position: "absolute",
         inset: 0,
         display: "grid",
+        // Always a full 3 by 3 board, filled from the top left like iOS, so
+        // a folder of 4 keeps its icons in the top rows.
         gridTemplateColumns: `repeat(3, ${mini}px)`,
-        gridAutoRows: `${mini}px`,
+        gridTemplateRows: `repeat(3, ${mini}px)`,
         gap,
         alignContent: "center",
         justifyContent: "center",
@@ -1096,6 +1098,7 @@ function FolderGlyph({ app, size }: { app: AppDef; size: number }) {
               style={{ objectFit: "cover" }}
             />
           )}
+          {k.updating && <UpdatingVeil size={mini} />}
         </div>
       ))}
     </div>
