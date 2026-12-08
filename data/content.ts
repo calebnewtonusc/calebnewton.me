@@ -1387,15 +1387,8 @@ export const notifications: NotificationDef[] = [
     id: "mail-open",
     app: "contact",
     title: profile.email,
-    body: "Cold emails from strangers are on. No reason required.",
+    body: "Best way to reach me.",
     minutesAgo: 3,
-  },
-  {
-    id: "mail-reply",
-    app: "contact",
-    title: "Reply time",
-    body: "A day or two, honestly. He does write back.",
-    minutesAgo: 47,
   },
   {
     id: "bible-verse",

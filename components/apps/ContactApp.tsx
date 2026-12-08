@@ -25,16 +25,11 @@ const INBOX: Email[] = [
     id: "open",
     from: "Caleb Newton",
     fromShort: "CN",
-    subject: "The fastest way to reach me",
-    preview:
-      "calebnew@usc.edu. I read everything and I actually write back...",
-    body: `Hi there,
+    subject: "Reach me",
+    preview: "calebnew@usc.edu is the best way to reach me.",
+    body: `calebnew@usc.edu is the best way to reach me. I usually reply within a day or two.
 
-The fastest way to reach me is calebnew@usc.edu. I read everything, and I write back, usually within a day or two.
-
-If it is easier, the calendar app on this iPad books time with me directly.
-
-You do not need to polish it before you send it.`,
+Or grab 30 minutes on my calendar. It's the Calendar icon in the dock.`,
     time: "Now",
     unread: true,
   },
@@ -42,18 +37,13 @@ You do not need to polish it before you send it.`,
     id: "building",
     from: "Caleb Newton",
     fromShort: "CN",
-    subject: "What I'm building right now",
-    preview:
-      "Firm Foundation with Gavin, and TTS with Tyler...",
-    body: `Hey,
+    subject: "What I'm working on",
+    preview: "Firm Foundation with Gavin, and Trojan Tech Solutions with Tyler.",
+    body: `Firm Foundation. Gavin Munroe and I build church websites that bring guests in, synced to the tools the church already runs. He builds, I run pricing, contracts and outbound.
 
-Here's what my weeks actually go to right now:
+Trojan Tech Solutions. Tyler Larsen and I took it over dormant. Our cabinet did the recruiting, and we hit 30+ members in three months.
 
-I co-founded Firm Foundation with Gavin Munroe. We rebuild church websites so every guest can plan a visit, join a group or serve, synced to the tools the church already runs. He builds, and I own pricing, contracts and outbound.
-
-And I'm Co-President of Trojan Tech Solutions with Tyler Larsen. We took it over dormant, and our cabinet did the real recruiting. 30+ members in three months.
-
-None of it is mine alone, and I'm learning from everybody on these teams. If any of it overlaps with what you're doing, write me. I mean it.`,
+The rest is in Shipped.`,
     time: "9:41 AM",
     unread: true,
   },
