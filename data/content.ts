@@ -211,7 +211,7 @@ export const education = [
     color: "#990000",
     website: "https://iovine-young.usc.edu/",
     description:
-      "A door I did not open myself. Seventy students a year, built for people who do not fit one department.",
+      "Engineering, design and business in one degree.",
     highlights: [] as string[],
   },
   {
@@ -225,67 +225,40 @@ export const education = [
     color: "#007AFF",
     website: "https://www.sanmarinohs.org/",
     description:
-      "Christian Club President (90+ members), Baseball Team Captain.",
+      "Baseball captain and Christian club president.",
     highlights: [
-      "Christian Club President (90+ members)",
-      "1570 SAT",
-      "Baseball Team Captain",
+      "AP Scholar with Distinction",
+      "National Merit Commended",
+      "Caltech EE partnership, one of the first two from the school",
     ],
   },
   {
     id: "huntington",
     school: "Huntington Middle School",
     subtitle: "",
-    degree: "The hard years",
+    degree: "Middle school",
     period: "Aug 2018 - Jun 2021",
-    status: "Survived",
+    status: "",
     logo: null,
     color: "#5856D6",
     website: "https://www.hehms.us/",
     description:
-      "Got bullied. Learned early that being the smart kid and being liked were not the same thing.",
-    highlights: [
-      "Learned who actually shows up",
-      "Stopped performing for rooms that were never going to clap",
-      "Found the people who liked the real version",
-    ],
+      "Got bullied. Learned early that being the smart kid and being liked aren't the same thing.",
+    highlights: [] as string[],
   },
   {
     id: "carver",
     school: "Carver Elementary School",
     subtitle: "",
-    degree: "Peak nerd era",
+    degree: "Elementary school",
     period: "Aug 2012 - Jun 2018",
-    status: "Unbothered",
+    status: "",
     logo: null,
     color: "#34C759",
     website: "https://www.carverschool.us/",
     description:
-      "Memorized 200 digits of pi at ten, solved Rubik's cubes, built Lego robotics. No self-consciousness about any of it.",
-    highlights: [
-      "200 digits of pi, age 10",
-      "Rubik's cubes",
-      "Lego robotics",
-      "Asked why until adults ran out of answers",
-    ],
-  },
-  {
-    id: "stjohns",
-    school: "St. John's Nursery School",
-    subtitle: "Certified juice box connoisseur",
-    degree: "Fundamentals of sharing and naptime negotiation",
-    period: "Aug 2010 - Jun 2011",
-    status: "Graduated with honors",
-    logo: "/assets/stjohns.jpg",
-    color: "#FF9500",
-    website: "https://www.stjohnsnurseryla.com/",
-    description:
-      "Tested gravity with block towers, raced tricycles, and asked why roughly 47 times a day.",
-    highlights: [
-      "Block tower construction",
-      "Tricycle racing league",
-      "Story time enthusiast",
-    ],
+      "Memorized 200 digits of pi at ten. Rubik's cubes, Lego robotics.",
+    highlights: ["200 digits of pi, age 10", "Rubik's cubes", "Lego robotics"],
   },
 ];
 

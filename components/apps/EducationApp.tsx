@@ -12,27 +12,18 @@ interface Props {
 // Map each education entry to a full-text "note"
 const noteContent: Record<string, { body: string }> = {
   usc: {
-    body: `The Academy takes seventy students a year and it is built for people who do not fit cleanly into art, technology, or business, which was my exact problem when I applied. I did not have a tidy story for why I belonged there.
+    body: `Iovine and Young Academy, class of 2029. Engineering, design and business in one degree.
 
-I got in anyway, and I credit God for the door being open.`,
+I got in, and I credit God for that.`,
   },
   smhs: {
-    body: `Almost everything I actually learned in those four years happened outside a classroom.`,
+    body: `Captained the baseball team and ran the Christian club, 90+ members.`,
   },
   huntington: {
-    body: `Middle school was the hard part. I got bullied, and it taught me early that being the smart kid and being liked were not the same thing.
-
-What I actually took from it: stop performing for rooms that were never going to clap, and pay attention to who shows up when there is nothing in it for them. I still sort people that way.`,
+    body: `Got bullied. Learned early that being the smart kid and being liked aren't the same thing, and to watch who shows up when there's nothing in it for them.`,
   },
   carver: {
-    body: `Peak nerd era, and I would not trade it. I memorized 200 digits of pi at ten, solved Rubik's cubes, and built Lego robotics.
-
-The part worth keeping is that none of it was self-conscious. I liked what I liked at full volume. Getting back to that has been most of the work of the last few years.`,
-  },
-  stjohns: {
-    body: `Where it started. Block towers, the tricycle racing league, and roughly 47 uses of the word why per day.
-
-I ask about the same number of questions now, just about different things.`,
+    body: `Memorized 200 digits of pi at ten. Rubik's cubes, Lego robotics, all of it at full volume.`,
   },
 };
 
