@@ -213,7 +213,10 @@ export default function IPadPage() {
   const openAppById = useCallback((id: AppId) => {
     const app = apps.find((a) => a.id === id);
     // A folder has no window of its own; a deep link to one just lands on home.
-    if (app?.folder || app?.updating) return;
+    if (app?.folder || app?.updating) {
+      setOpenApp(null);
+      return;
+    }
     if (app?.route) {
       window.location.assign(app.route);
       return;
