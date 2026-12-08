@@ -890,8 +890,9 @@ export default function IPadPage() {
 
                 {/* Control Center opens from the top right corner, where iPadOS puts
                   it. A trackpad fires no touch events, so this has to be a real
-                  target and not only a swipe. */}
-                {!locked && !screenOff && (
+                  target and not only a swipe. Only on the home screen: inside an
+                  app this corner is the app's own buttons. */}
+                {!locked && !screenOff && !openApp && (
                   <button
                     onClick={() => {
                       setSpotlightOpen(false);
@@ -914,8 +915,9 @@ export default function IPadPage() {
                 )}
 
                 {/* Notification Center lives in the other top corner, same reason:
-                  a trackpad never fires the swipe. */}
-                {!locked && !screenOff && (
+                  a trackpad never fires the swipe. Home screen only, so it never
+                  sits on an app's Back button. */}
+                {!locked && !screenOff && !openApp && (
                   <button
                     onClick={() => {
                       setSpotlightOpen(false);
