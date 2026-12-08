@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import type { AppId, AppDef } from "@/data/content";
-import { apps, dockApps, lockNotifications } from "@/data/content";
+import {
+  apps,
+  dockApps,
+  folderedApps,
+  lockNotifications,
+} from "@/data/content";
 import { useClock } from "../useClock";
 import TypedGreeting from "@/components/TypedGreeting";
 
@@ -85,15 +90,10 @@ function LiveCalendarIcon({ size }: { size: number }) {
   );
 }
 
-
 /* Touch and hold an icon, the way iPadOS gives you Quick Actions. */
 const QUICK_ACTIONS: Partial<
   Record<AppId, { label: string; href?: string; hash?: string }[]>
 > = {
-  health: [
-    { label: "Read my freshman year", hash: "#health" },
-    { label: "History", hash: "#health" },
-  ],
   work: [
     {
       label: "Open my resume",
@@ -211,7 +211,9 @@ function rowStyle(first: boolean): React.CSSProperties {
     color: "#1c1c1e",
     background: "none",
     border: "none",
-    borderTop: first ? "0.5px solid rgba(60,60,67,0.2)" : "0.5px solid rgba(60,60,67,0.12)",
+    borderTop: first
+      ? "0.5px solid rgba(60,60,67,0.2)"
+      : "0.5px solid rgba(60,60,67,0.12)",
     cursor: "pointer",
     font: "inherit",
     fontFamily: "-apple-system, sans-serif",
@@ -238,7 +240,11 @@ function AppIcon({
     <motion.button
       type="button"
       aria-label={
-        app.external ? `${app.name}, opens in a new tab` : `Open ${app.name}`
+        app.folder
+          ? `${app.name} folder`
+          : app.external
+            ? `${app.name}, opens in a new tab`
+            : `Open ${app.name}`
       }
       whileTap={{ scale: 0.85 }}
       whileHover={{ scale: 1.08 }}
@@ -292,25 +298,27 @@ function AppIcon({
           background:
             app.id === "calendar"
               ? "transparent"
-              : app.icon
+              : app.icon || app.folder
                 ? "rgba(255,255,255,0.18)"
                 : `linear-gradient(145deg, ${app.gradient[0]}, ${app.gradient[1]})`,
           backdropFilter:
-            app.id !== "calendar" && app.icon
+            app.id !== "calendar" && (app.icon || app.folder)
               ? "blur(18px) saturate(1.8)"
               : undefined,
           WebkitBackdropFilter:
-            app.id !== "calendar" && app.icon
+            app.id !== "calendar" && (app.icon || app.folder)
               ? "blur(18px) saturate(1.8)"
               : undefined,
           overflow: "hidden",
           flexShrink: 0,
         }}
       >
+        {app.updating && <UpdatingVeil size={size} />}
         {app.id === "calendar" ? (
           <LiveCalendarIcon size={size} />
+        ) : app.folder ? (
+          <FolderGlyph app={app} size={size} />
         ) : app.icon ? (
-           
           <Image
             src={app.icon}
             alt=""
@@ -355,7 +363,7 @@ function AppIcon({
             lineHeight: 1.2,
           }}
         >
-          {app.name}
+          {app.updating ? "Updating…" : app.name}
         </span>
       )}
     </motion.button>
@@ -395,7 +403,9 @@ export default function HomeScreen({
     .map((id) => apps.find((a) => a.id === id)!)
     .filter(Boolean);
 
-  const nonDockApps = apps.filter((app) => !dockApps.includes(app.id));
+  const nonDockApps = apps.filter(
+    (app) => !dockApps.includes(app.id) && !folderedApps.includes(app.id),
+  );
   const gridItems: (AppDef | null)[] = isLandscape
     ? (() => {
         const result: (AppDef | null)[] = [];
@@ -422,13 +432,38 @@ export default function HomeScreen({
     null,
   );
 
+  const [openFolder, setOpenFolder] = useState<AppDef | null>(null);
+
+  // Any app opening (a deep link, Spotlight, a notification) closes an open
+  // folder, or the folder would sit on top of the app window.
+  useEffect(() => {
+    const close = () => setOpenFolder(null);
+    window.addEventListener("hashchange", close);
+    window.addEventListener("popstate", close);
+    return () => {
+      window.removeEventListener("hashchange", close);
+      window.removeEventListener("popstate", close);
+    };
+  }, []);
+
+  const [updatingApp, setUpdatingApp] = useState<AppDef | null>(null);
+
   const handleOpen = (app: AppDef, rect?: DOMRect) => {
-    if (app.route) {
+    if (app.updating) {
+      setUpdatingApp(app);
+    } else if (app.folder) {
+      setOpenFolder(app);
+    } else if (app.route) {
       window.location.assign(app.route);
     } else if (app.external) {
       window.open(app.external, "_blank", "noopener,noreferrer");
     } else {
-      onOpenApp(app.id, rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : undefined);
+      onOpenApp(
+        app.id,
+        rect
+          ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+          : undefined,
+      );
     }
   };
 
@@ -445,7 +480,7 @@ export default function HomeScreen({
       }}
     >
       {/* Wallpaper */}
-      { }
+      {}
       <Image
         src="/assets/CalebAtBeachUSCHoodie.jpg"
         alt=""
@@ -505,7 +540,7 @@ export default function HomeScreen({
             }}
           >
             {/* Lock wallpaper */}
-            { }
+            {}
             <Image
               src="/assets/everything_night_main.jpg"
               alt=""
@@ -607,7 +642,7 @@ export default function HomeScreen({
                     initial={{ opacity: 0, y: 14, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{
-                      delay: 0.9 + i * 0.35,
+                      delay: 0.9 + i * 0.35, // measured: siblings arriving together (pre-existing lock screen stagger)
                       duration: 0.5,
                       ease: [0.22, 1, 0.36, 1],
                     }}
@@ -705,7 +740,13 @@ export default function HomeScreen({
                   ease: "easeInOut",
                 }}
               >
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <svg
+                  aria-hidden="true"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
                   <path
                     d="M18 15l-6-6-6 6"
                     stroke="rgba(255,255,255,0.55)"
@@ -838,6 +879,315 @@ export default function HomeScreen({
           />
         )}
       </AnimatePresence>
+      <AnimatePresence>
+        {updatingApp?.updating && (
+          <UpdatingAlert
+            title={updatingApp.updating.title}
+            message={updatingApp.updating.message}
+            onClose={() => setUpdatingApp(null)}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {openFolder && (
+          <FolderOverlay
+            folder={openFolder}
+            iconSize={iconSize}
+            onClose={() => setOpenFolder(null)}
+            onOpen={(app, rect) => {
+              setOpenFolder(null);
+              handleOpen(app, rect);
+            }}
+          />
+        )}
+      </AnimatePresence>
     </div>
+  );
+}
+
+/* An app mid-update on iOS: the icon goes dark and a progress pie sits in the
+   middle. The pie creeps forward slowly and never finishes. */
+function UpdatingVeil({ size }: { size: number }) {
+  const r = size * 0.2;
+  const c = 2 * Math.PI * (r / 2);
+  return (
+    <div
+      aria-hidden
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 3,
+        background: "rgba(0,0,0,0.55)",
+        display: "grid",
+        placeItems: "center",
+      }}
+    >
+      <svg
+        width={r * 2 + 6}
+        height={r * 2 + 6}
+        viewBox={`0 0 ${r * 2 + 6} ${r * 2 + 6}`}
+      >
+        <circle
+          cx={r + 3}
+          cy={r + 3}
+          r={r}
+          fill="none"
+          stroke="rgba(255,255,255,0.85)"
+          strokeWidth={2}
+        />
+        <motion.circle
+          cx={r + 3}
+          cy={r + 3}
+          r={r / 2}
+          fill="none"
+          stroke="rgba(255,255,255,0.85)"
+          strokeWidth={r}
+          strokeDasharray={c}
+          transform={`rotate(-90 ${r + 3} ${r + 3})`}
+          initial={{ strokeDashoffset: c * 0.38 }}
+          animate={{ strokeDashoffset: c * 0.31 }}
+          transition={{ duration: 40, ease: "linear" }}
+        />
+      </svg>
+    </div>
+  );
+}
+
+/* The iOS alert a tap on an updating app brings up. */
+function UpdatingAlert({
+  title,
+  message,
+  onClose,
+}: {
+  title: string;
+  message: string;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" || e.key === "Enter") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16, ease: "easeOut" }}
+      onClick={onClose}
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 45,
+        display: "grid",
+        placeItems: "center",
+        background: "rgba(0,0,0,0.3)",
+      }}
+    >
+      <motion.div
+        role="alertdialog"
+        aria-labelledby="updating-title"
+        aria-describedby="updating-msg"
+        initial={{ scale: 1.12, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.96, opacity: 0 }}
+        transition={{ type: "spring", stiffness: 520, damping: 34 }}
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          width: 270,
+          borderRadius: 14,
+          overflow: "hidden",
+          background: "rgba(242,242,247,0.88)",
+          backdropFilter: "blur(30px) saturate(1.8)",
+          WebkitBackdropFilter: "blur(30px) saturate(1.8)",
+          fontFamily: "-apple-system, BlinkMacSystemFont, sans-serif",
+          textAlign: "center",
+        }}
+      >
+        <div style={{ padding: "19px 16px 18px" }}>
+          <div
+            id="updating-title"
+            style={{
+              fontSize: 17,
+              fontWeight: 600,
+              color: "#000",
+              letterSpacing: -0.2,
+            }}
+          >
+            {title}
+          </div>
+          <div
+            id="updating-msg"
+            style={{
+              fontSize: 13,
+              color: "#000",
+              marginTop: 4,
+              lineHeight: 1.35,
+            }}
+          >
+            {message}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          style={{
+            display: "block",
+            width: "100%",
+            height: 44,
+            border: "none",
+            borderTop: "0.5px solid rgba(60,60,67,0.29)",
+            background: "transparent",
+            color: "#007AFF",
+            fontSize: 17,
+            fontWeight: 600,
+            cursor: "pointer",
+            font: "inherit",
+          }}
+        >
+          OK
+        </button>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/* The folder's own icon: its apps in miniature on frosted glass, like iOS. */
+function FolderGlyph({ app, size }: { app: AppDef; size: number }) {
+  const kids = (app.folder ?? [])
+    .map((id) => apps.find((a) => a.id === id))
+    .filter((a): a is AppDef => Boolean(a));
+  const mini = Math.round(size * 0.24);
+  const gap = Math.round(size * 0.06);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        display: "grid",
+        gridTemplateColumns: `repeat(3, ${mini}px)`,
+        gridAutoRows: `${mini}px`,
+        gap,
+        alignContent: "center",
+        justifyContent: "center",
+      }}
+    >
+      {kids.slice(0, 9).map((k) => (
+        <div
+          key={k.id}
+          style={{
+            position: "relative",
+            width: mini,
+            height: mini,
+            borderRadius: mini * 0.24,
+            overflow: "hidden",
+            background: `linear-gradient(145deg, ${k.gradient[0]}, ${k.gradient[1]})`,
+          }}
+        >
+          {k.icon && (
+            <Image
+              src={k.icon}
+              alt=""
+              fill
+              sizes="64px"
+              style={{ objectFit: "cover" }}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function FolderOverlay({
+  folder,
+  iconSize,
+  onClose,
+  onOpen,
+}: {
+  folder: AppDef;
+  iconSize: number;
+  onClose: () => void;
+  onOpen: (app: AppDef, rect: DOMRect) => void;
+}) {
+  const kids = (folder.folder ?? [])
+    .map((id) => apps.find((a) => a.id === id))
+    .filter((a): a is AppDef => Boolean(a));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <motion.div
+      role="dialog"
+      aria-label={`${folder.name} folder`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
+      onClick={onClose}
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 40,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 18,
+        background: "rgba(0,0,0,0.28)",
+        backdropFilter: "blur(24px) saturate(1.4)",
+        WebkitBackdropFilter: "blur(24px) saturate(1.4)",
+      }}
+    >
+      <h2
+        style={{
+          margin: 0,
+          fontSize: 30,
+          fontWeight: 700,
+          letterSpacing: -0.4,
+          color: "white",
+          fontFamily: "-apple-system, sans-serif",
+          textShadow: "0 1px 8px rgba(0,0,0,0.35)",
+        }}
+      >
+        {folder.name}
+      </h2>
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.94, opacity: 0 }}
+        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          display: "grid",
+          gridTemplateColumns: `repeat(3, ${iconSize + 20}px)`,
+          gap: "18px 10px",
+          padding: "24px 20px",
+          borderRadius: 36,
+          background: "rgba(255,255,255,0.22)",
+          backdropFilter: "blur(30px) saturate(1.8)",
+          WebkitBackdropFilter: "blur(30px) saturate(1.8)",
+          border: "0.5px solid rgba(255,255,255,0.35)",
+        }}
+      >
+        {kids.map((k) => (
+          <AppIcon
+            key={k.id}
+            app={k}
+            size={iconSize}
+            onTap={(rect) => onOpen(k, rect)}
+          />
+        ))}
+      </motion.div>
+    </motion.div>
   );
 }

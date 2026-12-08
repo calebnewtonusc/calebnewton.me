@@ -16,6 +16,9 @@ import SpotifyApp from "./SpotifyApp";
 import BibleApp from "./BibleApp";
 import MentorsApp from "./MentorsApp";
 import HealthApp from "./HealthApp";
+import KyberApp from "./KyberApp";
+import SoundCheckApp from "./SoundCheckApp";
+import { makeProjectApp } from "./ProjectApp";
 
 interface Props {
   appId: AppId;
@@ -44,9 +47,21 @@ const appMap: Record<
   spotify: SpotifyApp,
   bible: BibleApp,
   mentors: MentorsApp,
+  kyber: KyberApp,
+  soundcheck: SoundCheckApp,
+  microbots: makeProjectApp("microbots"),
+  parkermanley: makeProjectApp("parkermanley"),
+  askforthefire: makeProjectApp("askforthefire"),
+  crowninstitute: makeProjectApp("crowninstitute"),
 };
 
-export default function AppWindow({ appId, origin, onClose, onOpenApp, orientation }: Props) {
+export default function AppWindow({
+  appId,
+  origin,
+  onClose,
+  onOpenApp,
+  orientation,
+}: Props) {
   const AppComponent = appMap[appId];
   const containerRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
@@ -70,7 +85,12 @@ export default function AppWindow({ appId, origin, onClose, onOpenApp, orientati
     const overPill = (clientX: number, clientY: number) => {
       const pr = pillRef.current?.getBoundingClientRect();
       if (!pr) return false;
-      return clientX >= pr.left && clientX <= pr.right && clientY >= pr.top && clientY <= pr.bottom;
+      return (
+        clientX >= pr.left &&
+        clientX <= pr.right &&
+        clientY >= pr.top &&
+        clientY <= pr.bottom
+      );
     };
 
     // Swiping up closes the app, but only from the home-indicator strip along the
@@ -108,7 +128,9 @@ export default function AppWindow({ appId, origin, onClose, onOpenApp, orientati
       dragRef.current = { active: true, startY: e.clientY, startX: e.clientX };
     };
 
-    const onMouseUp = () => { dragRef.current.active = false; };
+    const onMouseUp = () => {
+      dragRef.current.active = false;
+    };
 
     const onTouchStart = (e: TouchEvent) => {
       const t = e.touches[0];
@@ -176,7 +198,11 @@ export default function AppWindow({ appId, origin, onClose, onOpenApp, orientati
     >
       {/* App content */}
       <div style={{ position: "absolute", inset: 0 }}>
-        <AppComponent onClose={onClose} orientation={orientation} onOpenApp={onOpenApp} />
+        <AppComponent
+          onClose={onClose}
+          orientation={orientation}
+          onOpenApp={onOpenApp}
+        />
       </div>
 
       {/* Home indicator: centered pill-width hit area only */}

@@ -457,3 +457,51 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* SoundCheck app buttons, in the game's own blue and cream */
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 23px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+}
+.sc-btn:active { transform: scale(0.97); }
+.sc-btn:focus-visible, .kyber-link:focus-visible { outline: 2px solid #E2D6C4; outline-offset: 3px; }
+.sc-btn-primary { background: #E2D6C4; color: #2B5494; }
+.sc-btn-ghost { color: #E2D6C4; box-shadow: inset 0 0 0 1.5px rgba(226, 214, 196, 0.6); }
+@media (hover: hover) and (pointer: fine) {
+  .sc-btn-primary:hover { background: #F0E7DA; }
+  .sc-btn-ghost:hover { background: rgba(226, 214, 196, 0.12); }
+  .kyber-link:hover { background: #DCDCE0 !important; }
+}
+
+/* Project listing (Receipts folder apps) */
+.project-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  height: 30px;
+  padding: 0 18px;
+  border-radius: 15px;
+  background: #0A84FF;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+}
+.project-open:active, .project-link-row:active { transform: scale(0.97); }
+.project-open:focus-visible, .project-link-row:focus-visible { outline: 2px solid #0A84FF; outline-offset: 3px; }
+.project-shots { scrollbar-width: none; }
+.project-shots::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .project-open:hover { filter: brightness(1.12); }
+  .project-link-row:hover { background: #E8E8ED !important; }
+}

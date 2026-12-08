@@ -96,7 +96,8 @@ export const experience = [
     logo: "/assets/logos/firmfoundation.png",
     color: "#2563EB",
     website: "https://firmfoundation.tech",
-    description: "Church websites that bring guests in, synced to the tools churches already run.",
+    description:
+      "Church websites that bring guests in, synced to the tools churches already run.",
     achievements: [
       "Gavin and I started this in October, 50/50. Churches spend way too much time fighting their tech, so we build sites that actually bring guests in and plug into the tools they already run. Gavin builds, and I handle pricing, contracts and outbound.",
     ],
@@ -317,7 +318,7 @@ export const health = {
       title: "What's going great",
       color: "#FF9500",
       quote: "I've never known this many people this well.",
-      body: "I stopped asking people what their major is and started asking what they're passionate about, and it changed everything. My week is full of meals with people I actually know now.\n\nI'm Co-President of Trojan Tech Solutions, I co-founded Firm Foundation with Gavin. I'm at the gym every morning at 6, I'm part of a weekly devotional with GenCollege, and I meet with a mentor from church every week. Life is good!",
+      body: "I stopped asking people what their major is and started asking what they're passionate about, and it changed everything. My week is full of meals with people I actually know now.\n\nI'm Co-President of Trojan Tech Solutions, I co-founded Firm Foundation with Gavin. I'm at the gym every morning at 6, I'm part of a weekly devotional with GenCollege, and I meet with a mentor from church every week.",
     },
     {
       id: "dad",
@@ -602,7 +603,8 @@ export const personalSettings = [
 export const photos = [
   {
     src: "/assets/everything_night_crowd.jpg",
-    caption: "Everything Night. 200+ students from 20+ Christian clubs, one room",
+    caption:
+      "Everything Night. 200+ students from 20+ Christian clubs, one room",
     date: "Senior year",
     location: "San Gabriel Valley, CA",
     rotation: 2,
@@ -1049,7 +1051,15 @@ export type AppId =
   | "calebgpt"
   | "bible"
   | "mentors"
-  | "calendar";
+  | "calendar"
+  | "kyber"
+  | "soundcheck"
+  | "receipts"
+  | "taste"
+  | "microbots"
+  | "parkermanley"
+  | "askforthefire"
+  | "crowninstitute";
 
 export interface AppDef {
   id: AppId;
@@ -1060,6 +1070,11 @@ export interface AppDef {
   external?: string;
   /** A page on this site that opens in the same tab instead of an app window. */
   route?: string;
+  /** A home screen folder: tapping it opens these apps instead of a window. */
+  folder?: AppId[];
+  /** Shown mid-update like iOS: dimmed with a progress pie, and a tap only
+   *  brings up this alert. Nothing else on the site links into the app. */
+  updating?: { title: string; message: string };
 }
 
 export const apps: AppDef[] = [
@@ -1076,6 +1091,10 @@ export const apps: AppDef[] = [
     emoji: "H",
     icon: "/assets/icons/healthapp.png",
     gradient: ["#FF2D55", "#FF375F"],
+    updating: {
+      title: "Health is updating",
+      message: "Some of it isn't ready to be seen yet.",
+    },
   },
   {
     id: "work",
@@ -1083,6 +1102,21 @@ export const apps: AppDef[] = [
     emoji: "W",
     icon: "/assets/icons/googledocs.png",
     gradient: ["#4285F4", "#2962FF"],
+  },
+  {
+    id: "receipts",
+    name: "Receipts",
+    emoji: "R",
+    gradient: ["#3A3A3C", "#1C1C1E"],
+    folder: [
+      "kyber",
+      "soundcheck",
+      "microbots",
+      "parkermanley",
+      "askforthefire",
+      "crowninstitute",
+      "projects",
+    ],
   },
   {
     id: "projects",
@@ -1212,15 +1246,69 @@ export const apps: AppDef[] = [
     gradient: ["#FF3B30", "#FF2D55"],
     external: "https://calendly.com/calebnew-usc/30min",
   },
+  {
+    id: "kyber",
+    name: "Kyber",
+    emoji: "K",
+    icon: "/assets/icons/kyber.png",
+    gradient: ["#0A84FF", "#0040DD"],
+  },
+  {
+    id: "soundcheck",
+    name: "SoundCheck",
+    emoji: "S",
+    icon: "/assets/icons/soundcheck.png",
+    gradient: ["#1DB954", "#121212"],
+  },
+  {
+    id: "microbots",
+    name: "Microbots",
+    emoji: "M",
+    icon: "/assets/icons/microbots-v2.png",
+    gradient: ["#3A2A26", "#1C1C1E"],
+  },
+  {
+    id: "parkermanley",
+    name: "Parker Manley",
+    emoji: "P",
+    icon: "/assets/icons/parker-manley-v2.png",
+    gradient: ["#12110E", "#D07A45"],
+  },
+  {
+    id: "askforthefire",
+    name: "Ask for the Fire",
+    emoji: "F",
+    icon: "/assets/icons/askforthefire-v2.png",
+    gradient: ["#0C0806", "#E8782C"],
+  },
+  {
+    id: "crowninstitute",
+    name: "Crown Institute",
+    emoji: "C",
+    icon: "/assets/icons/crown-institute-v2.png",
+    gradient: ["#14213D", "#E0A02E"],
+  },
+  {
+    id: "taste",
+    name: "Taste",
+    emoji: "T",
+    gradient: ["#3A3A3C", "#1C1C1E"],
+    folder: ["rateyourmusic", "letterboxd", "substack"],
+  },
 ];
+
+/** Apps that live inside a home screen folder, never on the grid itself. */
+export const folderedApps: AppId[] = apps.flatMap((a) => a.folder ?? []);
 
 // The dock holds the overflow: on a phone the grid shows two icons a row and
 // does not scroll, so a 15th grid icon pushed RYM under the dock at 390x844.
+// Folders keep it under that: Receipts (the things Caleb built) takes Ideas'
+// old grid slot, and Taste (RYM, Letterboxd, Substack) sits in the dock.
 export const dockApps: AppId[] = [
   "calendar",
   "linkedin",
   "github",
-  "substack",
+  "taste",
   "youtube",
   "x",
 ];
@@ -1245,20 +1333,6 @@ export const notifications: NotificationDef[] = [
     title: "Ask me anything about Caleb",
     body: "I have read everything on this iPad. Start with Firm Foundation, the church work he and Gavin are building.",
     minutesAgo: 0,
-  },
-  {
-    id: "gpt-hard",
-    app: "calebgpt",
-    title: "Or ask the harder one",
-    body: "Ask what freshman year cost him. He wrote the whole answer into the Health app.",
-    minutesAgo: 26,
-  },
-  {
-    id: "health-intro",
-    app: "health",
-    title: "Health",
-    body: health.intro,
-    minutesAgo: 8,
   },
   {
     id: "work-now",
@@ -1287,13 +1361,6 @@ export const notifications: NotificationDef[] = [
     title: "Reply time",
     body: "A day or two, honestly. He does write back.",
     minutesAgo: 47,
-  },
-  {
-    id: "health-gym",
-    app: "health",
-    title: "Lyons gym, 6 AM",
-    body: "Every morning, with my roommate.",
-    minutesAgo: 34,
   },
   {
     id: "bible-verse",

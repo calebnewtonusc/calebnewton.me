@@ -14,49 +14,142 @@ const STORY = "__story__";
 
 const GLYPHS: Record<string, () => React.ReactNode> = {
   heart: () => (
-    <svg aria-hidden="true" width="16" height="15" viewBox="0 0 18 16" fill="none">
-      <path d="M9 14.6S1.4 10 1.4 5.2A3.9 3.9 0 0 1 9 3.4a3.9 3.9 0 0 1 7.6 1.8C16.6 10 9 14.6 9 14.6z" fill="white" />
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="15"
+      viewBox="0 0 18 16"
+      fill="none"
+    >
+      <path
+        d="M9 14.6S1.4 10 1.4 5.2A3.9 3.9 0 0 1 9 3.4a3.9 3.9 0 0 1 7.6 1.8C16.6 10 9 14.6 9 14.6z"
+        fill="white"
+      />
     </svg>
   ),
   article: () => (
-    <svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="none">
-      <rect x="1.2" y="1.2" width="11.6" height="13.6" rx="2" stroke="white" strokeWidth="1.5" />
-      <path d="M4 5.2h6M4 8h6M4 10.8h3.6" stroke="white" strokeWidth="1.4" strokeLinecap="round" />
+    <svg
+      aria-hidden="true"
+      width="14"
+      height="16"
+      viewBox="0 0 14 16"
+      fill="none"
+    >
+      <rect
+        x="1.2"
+        y="1.2"
+        width="11.6"
+        height="13.6"
+        rx="2"
+        stroke="white"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M4 5.2h6M4 8h6M4 10.8h3.6"
+        stroke="white"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
     </svg>
   ),
   history: () => (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none">
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 18 18"
+      fill="none"
+    >
       <circle cx="9" cy="9" r="7.2" stroke="white" strokeWidth="1.6" />
-      <path d="M4.2 3.6C5.9 5.4 6.6 7.1 6.6 9s-.7 3.6-2.4 5.4" stroke="white" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M13.8 3.6C12.1 5.4 11.4 7.1 11.4 9s.7 3.6 2.4 5.4" stroke="white" strokeWidth="1.4" strokeLinecap="round" />
+      <path
+        d="M4.2 3.6C5.9 5.4 6.6 7.1 6.6 9s-.7 3.6-2.4 5.4"
+        stroke="white"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M13.8 3.6C12.1 5.4 11.4 7.1 11.4 9s.7 3.6 2.4 5.4"
+        stroke="white"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
     </svg>
   ),
   brain: () => (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none">
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 18 18"
+      fill="none"
+    >
       <path
         d="M11.4 2.3c1.9 0 3.2 1.2 3.2 2.8 1 .5 1.5 1.4 1.5 2.5 0 .9-.4 1.7-1.1 2.2.2.4.3.8.3 1.2 0 1.7-1.4 3-3.3 3-.6 1.1-1.7 1.7-3 1.7-2.2 0-3.8-1.5-3.8-3.5v-.2c-1.5-.5-2.5-1.8-2.5-3.4 0-1 .4-1.9 1-2.5-.1-.3-.2-.7-.2-1C3.5 3.4 5 2 7 2c.7 0 1.3.2 1.8.5.6-.8 1.5-1.2 2.6-1.2z"
         stroke="white"
         strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <path d="M8.8 2.5v12.9" stroke="white" strokeWidth="1.3" strokeLinecap="round" />
+      <path
+        d="M8.8 2.5v12.9"
+        stroke="white"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
     </svg>
   ),
   bed: () => (
-    <svg aria-hidden="true" width="18" height="14" viewBox="0 0 20 14" fill="none">
-      <path d="M1.6 2v10M1.6 11h16.8M18.4 11V7c0-1.1-.9-2-2-2H8.6v6" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="14"
+      viewBox="0 0 20 14"
+      fill="none"
+    >
+      <path
+        d="M1.6 2v10M1.6 11h16.8M18.4 11V7c0-1.1-.9-2-2-2H8.6v6"
+        stroke="white"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       <circle cx="5.2" cy="6.6" r="1.7" fill="white" />
     </svg>
   ),
   rings: () => (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none">
-      <circle cx="9" cy="9" r="7" stroke="white" strokeWidth="1.5" opacity="0.55" />
-      <circle cx="9" cy="9" r="4.5" stroke="white" strokeWidth="1.5" opacity="0.8" />
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 18 18"
+      fill="none"
+    >
+      <circle
+        cx="9"
+        cy="9"
+        r="7"
+        stroke="white"
+        strokeWidth="1.5"
+        opacity="0.55"
+      />
+      <circle
+        cx="9"
+        cy="9"
+        r="4.5"
+        stroke="white"
+        strokeWidth="1.5"
+        opacity="0.8"
+      />
       <circle cx="9" cy="9" r="2" stroke="white" strokeWidth="1.5" />
     </svg>
   ),
   mindful: () => (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none">
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 18 18"
+      fill="none"
+    >
       <circle cx="9" cy="9" r="2.1" fill="white" />
       <ellipse cx="9" cy="4.4" rx="1.7" ry="3.1" fill="white" opacity="0.9" />
       <ellipse cx="9" cy="13.6" rx="1.7" ry="3.1" fill="white" opacity="0.9" />
@@ -73,10 +166,17 @@ function VelocityChart() {
     { label: "After injury", mph: 70 },
     { label: "After rebuild", mph: 81 },
   ];
-  const W = 300, H = 132, PADL = 32, PADR = 34, PADB = 26, PADT = 12;
-  const lo = 66, hi = 88;
+  const W = 300,
+    H = 132,
+    PADL = 32,
+    PADR = 34,
+    PADB = 26,
+    PADT = 12;
+  const lo = 66,
+    hi = 88;
   const x = (i: number) => PADL + (i * (W - PADL - PADR)) / (pts.length - 1);
-  const y = (v: number) => PADT + (1 - (v - lo) / (hi - lo)) * (H - PADT - PADB);
+  const y = (v: number) =>
+    PADT + (1 - (v - lo) / (hi - lo)) * (H - PADT - PADB);
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
@@ -87,8 +187,23 @@ function VelocityChart() {
     >
       {[70, 75, 80, 85].map((g) => (
         <g key={g}>
-          <line x1={PADL} x2={W - PADR + 18} y1={y(g)} y2={y(g)} stroke="var(--separator)" strokeWidth="1" />
-          <text x={PADL - 6} y={y(g) + 3.5} textAnchor="end" fontSize="9" fill="#8e8e93">{g}</text>
+          <line
+            x1={PADL}
+            x2={W - PADR + 18}
+            y1={y(g)}
+            y2={y(g)}
+            stroke="var(--separator)"
+            strokeWidth="1"
+          />
+          <text
+            x={PADL - 6}
+            y={y(g) + 3.5}
+            textAnchor="end"
+            fontSize="9"
+            fill="#8e8e93"
+          >
+            {g}
+          </text>
         </g>
       ))}
       <polyline
@@ -103,10 +218,23 @@ function VelocityChart() {
         <g key={p2.label}>
           <circle cx={x(i)} cy={y(p2.mph)} r="4.5" fill="#FF9500" />
           <circle cx={x(i)} cy={y(p2.mph)} r="2" fill="white" />
-          <text x={x(i)} y={y(p2.mph) - 10} textAnchor="middle" fontSize="10" fontWeight="700" fill="#1c1c1e">
+          <text
+            x={x(i)}
+            y={y(p2.mph) - 10}
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="700"
+            fill="#1c1c1e"
+          >
             {p2.mph}
           </text>
-          <text x={x(i)} y={H - 8} textAnchor="middle" fontSize="9" fill="#8e8e93">
+          <text
+            x={x(i)}
+            y={H - 8}
+            textAnchor="middle"
+            fontSize="9"
+            fill="#8e8e93"
+          >
             {p2.label}
           </text>
         </g>
@@ -117,12 +245,16 @@ function VelocityChart() {
 
 function SleepChart() {
   /* hours plotted from 6 PM through 9 AM, which is the window both schedules live in */
-  const START = 18, SPAN = 15;
+  const START = 18,
+    SPAN = 15;
   const rows = [
     { label: "College", from: 22, to: 29, color: "#32ADE6" },
     { label: "High school", from: 20, to: 27, color: "rgba(50,173,230,0.45)" },
   ];
-  const W = 300, ROW = 26, PADL = 68, PADT = 6;
+  const W = 300,
+    ROW = 26,
+    PADL = 68,
+    PADT = 6;
   const H = PADT + rows.length * ROW + 22;
   const x = (h: number) => PADL + ((h - START) / SPAN) * (W - PADL - 10);
   const ticks = [18, 21, 24, 27, 30];
@@ -140,18 +272,46 @@ function SleepChart() {
       style={{ display: "block" }}
     >
       {ticks.map((t) => (
-        <line key={t} x1={x(t)} x2={x(t)} y1={PADT} y2={PADT + rows.length * ROW} stroke="var(--separator)" strokeWidth="1" />
+        <line
+          key={t}
+          x1={x(t)}
+          x2={x(t)}
+          y1={PADT}
+          y2={PADT + rows.length * ROW}
+          stroke="var(--separator)"
+          strokeWidth="1"
+        />
       ))}
       {rows.map((r, i) => (
         <g key={r.label}>
-          <text x={PADL - 8} y={PADT + i * ROW + 16} textAnchor="end" fontSize="10" fill="#3a3a3c">
+          <text
+            x={PADL - 8}
+            y={PADT + i * ROW + 16}
+            textAnchor="end"
+            fontSize="10"
+            fill="#3a3a3c"
+          >
             {r.label}
           </text>
-          <rect x={x(r.from)} y={PADT + i * ROW + 5} width={x(r.to) - x(r.from)} height="14" rx="7" fill={r.color} />
+          <rect
+            x={x(r.from)}
+            y={PADT + i * ROW + 5}
+            width={x(r.to) - x(r.from)}
+            height="14"
+            rx="7"
+            fill={r.color}
+          />
         </g>
       ))}
       {ticks.map((t) => (
-        <text key={t} x={x(t)} y={H - 6} textAnchor="middle" fontSize="9" fill="#8e8e93">
+        <text
+          key={t}
+          x={x(t)}
+          y={H - 6}
+          textAnchor="middle"
+          fontSize="9"
+          fill="#8e8e93"
+        >
           {tickLabel(t)}
         </text>
       ))}
@@ -186,7 +346,13 @@ function Tile({
   detail: string;
 }) {
   return (
-    <div style={{ background: "var(--surface)", borderRadius: 12, padding: "13px 15px" }}>
+    <div
+      style={{
+        background: "var(--surface)",
+        borderRadius: 12,
+        padding: "13px 15px",
+      }}
+    >
       <div
         style={{
           display: "flex",
@@ -195,7 +361,9 @@ function Tile({
           gap: 8,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 0 }}>
+        <div
+          style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 0 }}
+        >
           <div
             aria-hidden="true"
             style={{
@@ -257,7 +425,9 @@ export default function HealthApp({ orientation }: Props) {
   const isLandscape = orientation === "landscape";
   // Height and weight were the first thing a visitor saw. The story is the
   // reason this app exists, so a wide screen opens on it.
-  const [selected, setSelected] = useState<string>(isLandscape ? STORY : PROFILE);
+  const [selected, setSelected] = useState<string>(
+    isLandscape ? STORY : PROFILE,
+  );
   const storyRef = useRef<HTMLDivElement>(null);
 
   const category = health.categories.find((c) => c.id === selected);
@@ -345,8 +515,20 @@ export default function HealthApp({ orientation }: Props) {
             Health Details
           </p>
         </div>
-        <svg aria-hidden="true" width="7" height="12" viewBox="0 0 7 12" fill="none">
-          <path d="M1 1l5 5L1 11" stroke="#c7c7cc" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <svg
+          aria-hidden="true"
+          width="7"
+          height="12"
+          viewBox="0 0 7 12"
+          fill="none"
+        >
+          <path
+            d="M1 1l5 5L1 11"
+            stroke="#c7c7cc"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </button>
 
@@ -365,7 +547,8 @@ export default function HealthApp({ orientation }: Props) {
           marginTop: 8,
           padding: "13px 16px",
           borderRadius: 10,
-          background: selected === STORY ? "rgba(255,45,85,0.1)" : "var(--surface)",
+          background:
+            selected === STORY ? "rgba(255,45,85,0.1)" : "var(--surface)",
           boxShadow: "0 0.5px 0 var(--separator)",
           fontFamily: "-apple-system, sans-serif",
         }}
@@ -373,13 +556,31 @@ export default function HealthApp({ orientation }: Props) {
         <span style={{ fontSize: 16, fontWeight: 600, color: "var(--label)" }}>
           My freshman year
         </span>
-        <svg aria-hidden="true" width="7" height="12" viewBox="0 0 7 12" fill="none">
-          <path d="M1 1l5 5L1 11" stroke="#c7c7cc" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <svg
+          aria-hidden="true"
+          width="7"
+          height="12"
+          viewBox="0 0 7 12"
+          fill="none"
+        >
+          <path
+            d="M1 1l5 5L1 11"
+            stroke="#c7c7cc"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </button>
 
       <p style={{ ...sectionLabel, marginTop: 18 }}>Health Categories</p>
-      <div style={{ background: "var(--surface)", borderRadius: 10, overflow: "hidden" }}>
+      <div
+        style={{
+          background: "var(--surface)",
+          borderRadius: 10,
+          overflow: "hidden",
+        }}
+      >
         {health.categories.map((c, i) => (
           <button
             key={c.id}
@@ -414,12 +615,30 @@ export default function HealthApp({ orientation }: Props) {
               {GLYPHS[c.icon]?.()}
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
-              <p style={{ fontSize: 16, color: "var(--label)", fontFamily: "-apple-system, sans-serif" }}>
+              <p
+                style={{
+                  fontSize: 16,
+                  color: "var(--label)",
+                  fontFamily: "-apple-system, sans-serif",
+                }}
+              >
                 {c.name}
               </p>
             </div>
-            <svg aria-hidden="true" width="7" height="12" viewBox="0 0 7 12" fill="none">
-              <path d="M1 1l5 5-5 5" stroke="#c7c7cc" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <svg
+              aria-hidden="true"
+              width="7"
+              height="12"
+              viewBox="0 0 7 12"
+              fill="none"
+            >
+              <path
+                d="M1 1l5 5-5 5"
+                stroke="#c7c7cc"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </button>
         ))}
@@ -428,9 +647,18 @@ export default function HealthApp({ orientation }: Props) {
   );
 
   const profileView = (
-    <div className="ios-scroll" style={{ flex: 1, overflowY: "auto", padding: "24px 20px 40px" }}>
+    <div
+      className="ios-scroll"
+      style={{ flex: 1, overflowY: "auto", padding: "24px 20px 40px" }}
+    >
       <p style={{ ...sectionLabel, marginTop: 0 }}>Health Details</p>
-      <div style={{ background: "var(--surface)", borderRadius: 10, overflow: "hidden" }}>
+      <div
+        style={{
+          background: "var(--surface)",
+          borderRadius: 10,
+          overflow: "hidden",
+        }}
+      >
         {health.details.map((d, i) => (
           <div
             key={d.label}
@@ -443,7 +671,13 @@ export default function HealthApp({ orientation }: Props) {
               borderTop: i === 0 ? "none" : "0.5px solid var(--separator)",
             }}
           >
-            <span style={{ fontSize: 16, color: "var(--label)", fontFamily: "-apple-system, sans-serif" }}>
+            <span
+              style={{
+                fontSize: 16,
+                color: "var(--label)",
+                fontFamily: "-apple-system, sans-serif",
+              }}
+            >
               {d.label}
             </span>
             <span
@@ -466,7 +700,12 @@ export default function HealthApp({ orientation }: Props) {
     <div
       ref={storyRef}
       className="ios-scroll"
-      style={{ flex: 1, overflowY: "auto", padding: "20px 20px 60px", scrollBehavior: "smooth" }}
+      style={{
+        flex: 1,
+        overflowY: "auto",
+        padding: "20px 20px 60px",
+        scrollBehavior: "smooth",
+      }}
     >
       <h2
         style={{
@@ -502,7 +741,11 @@ export default function HealthApp({ orientation }: Props) {
       </p>
 
       {health.chapters.map((c) => (
-        <div key={c.id} id={`ch-${c.id}`} style={{ marginTop: 30, scrollMarginTop: 12 }}>
+        <div
+          key={c.id}
+          id={`ch-${c.id}`}
+          style={{ marginTop: 30, scrollMarginTop: 12 }}
+        >
           <div>
             <h3
               style={{
@@ -530,38 +773,14 @@ export default function HealthApp({ orientation }: Props) {
           </p>
         </div>
       ))}
-
-      <div style={{ marginTop: 40, paddingTop: 18, borderTop: "0.5px solid var(--separator)" }}>
-        <p
-          style={{
-            fontSize: 16,
-            color: "var(--label)",
-            lineHeight: 1.6,
-            fontFamily: "-apple-system, sans-serif",
-          }}
-        >
-          If you&apos;re in the middle of your own version of this, please talk
-          to somebody today. In the US you can call or text 988, any hour of
-          any day.
-        </p>
-        <p
-          style={{
-            fontSize: 15,
-            color: "var(--label-3)",
-            lineHeight: 1.6,
-            marginTop: 10,
-            fontFamily: "-apple-system, sans-serif",
-          }}
-        >
-          And if you wanna talk to someone who&apos;s been there, my email&apos;s
-          in Mail. I&apos;ll write back.
-        </p>
-      </div>
     </div>
   );
 
   const detail = category && (
-    <div className="ios-scroll" style={{ flex: 1, overflowY: "auto", padding: "20px 20px 40px" }}>
+    <div
+      className="ios-scroll"
+      style={{ flex: 1, overflowY: "auto", padding: "20px 20px 40px" }}
+    >
       <h2
         style={{
           fontSize: 30,
@@ -632,10 +851,24 @@ export default function HealthApp({ orientation }: Props) {
             font: "inherit",
           }}
         >
-          <p style={{ fontSize: 13, fontWeight: 600, color: "#5E5CE6", fontFamily: "-apple-system, sans-serif" }}>
+          <p
+            style={{
+              fontSize: 13,
+              fontWeight: 600,
+              color: "#5E5CE6",
+              fontFamily: "-apple-system, sans-serif",
+            }}
+          >
             Article
           </p>
-          <p style={{ fontSize: 17, color: "var(--label)", marginTop: 4, fontFamily: "-apple-system, sans-serif" }}>
+          <p
+            style={{
+              fontSize: 17,
+              color: "var(--label)",
+              marginTop: 4,
+              fontFamily: "-apple-system, sans-serif",
+            }}
+          >
             My freshman year at USC
           </p>
         </button>
@@ -644,11 +877,7 @@ export default function HealthApp({ orientation }: Props) {
   );
 
   const main =
-    selected === PROFILE
-      ? profileView
-      : selected === STORY
-        ? story
-        : detail;
+    selected === PROFILE ? profileView : selected === STORY ? story : detail;
 
   return (
     <div className="app-window" style={{ background: "var(--surface-sunken)" }}>
@@ -663,7 +892,12 @@ export default function HealthApp({ orientation }: Props) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -14 }}
                 transition={{ duration: 0.16 }}
-                style={{ display: "flex", flexDirection: "column", width: "100%", overflow: "hidden" }}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  width: "100%",
+                  overflow: "hidden",
+                }}
               >
                 {sidebar}
               </motion.div>
@@ -674,7 +908,12 @@ export default function HealthApp({ orientation }: Props) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 20 }}
                 transition={{ duration: 0.16 }}
-                style={{ display: "flex", flexDirection: "column", width: "100%", overflow: "hidden" }}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  width: "100%",
+                  overflow: "hidden",
+                }}
               >
                 <button
                   onClick={() => setSelected(PROFILE)}
@@ -691,8 +930,20 @@ export default function HealthApp({ orientation }: Props) {
                     fontFamily: "-apple-system, sans-serif",
                   }}
                 >
-                  <svg aria-hidden="true" width="9" height="15" viewBox="0 0 7 12" fill="none">
-                    <path d="M6 1L1 6l5 5" stroke="#FF2D55" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg
+                    aria-hidden="true"
+                    width="9"
+                    height="15"
+                    viewBox="0 0 7 12"
+                    fill="none"
+                  >
+                    <path
+                      d="M6 1L1 6l5 5"
+                      stroke="#FF2D55"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                   Health
                 </button>
@@ -709,7 +960,12 @@ export default function HealthApp({ orientation }: Props) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -18 }}
               transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
-              style={{ flex: 1, display: "flex", overflow: "hidden", minWidth: 0 }}
+              style={{
+                flex: 1,
+                display: "flex",
+                overflow: "hidden",
+                minWidth: 0,
+              }}
             >
               {main}
             </motion.div>

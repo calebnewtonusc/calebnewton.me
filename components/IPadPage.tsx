@@ -37,7 +37,10 @@ function isPhoneViewport() {
 
 function measurePhone() {
   return isPhoneViewport()
-    ? { w: PHONE_W, h: Math.round((window.innerHeight * PHONE_W) / window.innerWidth) }
+    ? {
+        w: PHONE_W,
+        h: Math.round((window.innerHeight * PHONE_W) / window.innerWidth),
+      }
     : null;
 }
 
@@ -49,12 +52,16 @@ export default function IPadPage() {
   const [locked, setLocked] = useState(true);
   const [screenOff, setScreenOff] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [phoneSize, setPhoneSize] = useState<{ w: number; h: number } | null>(null);
+  const [phoneSize, setPhoneSize] = useState<{ w: number; h: number } | null>(
+    null,
+  );
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [controlCenterOpen, setControlCenterOpen] = useState(false);
   const [notifCenterOpen, setNotifCenterOpen] = useState(false);
   const [brightness, setBrightness] = useState(1);
-  const [openOrigin, setOpenOrigin] = useState<{ x: number; y: number } | null>(null);
+  const [openOrigin, setOpenOrigin] = useState<{ x: number; y: number } | null>(
+    null,
+  );
 
   const scaleMotionValue = useMotionValue(0.97);
 
@@ -143,7 +150,8 @@ export default function IPadPage() {
 
   useEffect(() => {
     if (locked) return;
-    let sx = 0, sy = 0;
+    let sx = 0,
+      sy = 0;
     let corner: "left" | "right" | null = null;
     const onStart = (e: TouchEvent) => {
       sx = e.touches[0].clientX;
@@ -204,6 +212,8 @@ export default function IPadPage() {
   // through here so none of them opens an empty window for those.
   const openAppById = useCallback((id: AppId) => {
     const app = apps.find((a) => a.id === id);
+    // A folder has no window of its own; a deep link to one just lands on home.
+    if (app?.folder || app?.updating) return;
     if (app?.route) {
       window.location.assign(app.route);
       return;
@@ -612,420 +622,440 @@ export default function IPadPage() {
     flexShrink: 0,
   };
 
-
   return (
     <MotionConfig reducedMotion="user">
-    <div className="ipad-viewport">
-      <div className="page-bg" aria-hidden="true" />
+      <div className="ipad-viewport">
+        <div className="page-bg" aria-hidden="true" />
 
-      {/* Particle background: behind iPad, pointer-events disabled */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 1,
-          pointerEvents: "none",
-        }}
-      >
-        <ParticlesBackground />
-      </div>
-
-      {/* Landscape: fixed vertical labels */}
-      <AnimatePresence>
-        {!isPortrait && (
-          <motion.div
-            key="landscape-labels"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
-            style={{ pointerEvents: "none" }}
-          >
-            <div
-              className="page-label-left"
-              aria-hidden="true"
-              style={{
-                background:
-                  "linear-gradient(160deg, #ffffff 0%, #ddeece 45%, #9eba8e 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-              }}
-            >
-              Caleb&apos;s
-            </div>
-            <div
-              className="page-label-right"
-              aria-hidden="true"
-              style={{
-                background:
-                  "linear-gradient(20deg, #ffffff 0%, #d8edcc 50%, #8aab84 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-              }}
-            >
-              iPad
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* iPad wrapper: scale driven by motion value, 3D drag-to-rotate */}
-      <div
-        style={{
-          perspective: 1200,
-          perspectiveOrigin: "center center",
-          position: "relative",
-          zIndex: 10,
-        }}
-      >
-        <motion.div
-          onMouseDown={onIpadMouseDown}
-          onTouchStart={onIpadTouchStart}
+        {/* Particle background: behind iPad, pointer-events disabled */}
+        <div
+          aria-hidden="true"
           style={{
-            scale: scaleMotionValue,
-            rotateX: springX,
-            rotateY: springY,
-            filter: dropShadow,
-            cursor: isDragging3D ? "grabbing" : "grab",
-            transformOrigin: "center center",
-            position: "relative",
-            zIndex: 10,
-            flexShrink: 0,
-            opacity: mounted ? 1 : 0,
-            transition: "opacity 0.3s",
-            ...(isPortrait
-              ? {
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: 24,
-                }
-              : {}),
+            position: "fixed",
+            inset: 0,
+            zIndex: 1,
+            pointerEvents: "none",
           }}
         >
-          {/* Portrait: "Caleb's" above */}
-          <AnimatePresence>
-            {isPortrait && !phoneSize && (
-              <motion.div
-                key="portrait-label-top"
-                initial={{ opacity: 0, y: -32 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -32 }}
-                transition={{ type: "spring", stiffness: 280, damping: 26 }}
+          <ParticlesBackground />
+        </div>
+
+        {/* Landscape: fixed vertical labels */}
+        <AnimatePresence>
+          {!isPortrait && (
+            <motion.div
+              key="landscape-labels"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              style={{ pointerEvents: "none" }}
+            >
+              <div
+                className="page-label-left"
                 aria-hidden="true"
-                style={calebsPortraitStyle}
+                style={{
+                  background:
+                    "linear-gradient(160deg, #ffffff 0%, #ddeece 45%, #9eba8e 100%)",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  color: "transparent",
+                }}
               >
                 Caleb&apos;s
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* iPad frame + invisible resize handles */}
-          <div style={{ position: "relative", flexShrink: 0 }}>
-            <IPadFrame
-              orientation={orientation}
-              onPowerPress={handlePowerPress}
-              size={phoneSize ?? undefined}
-              bare={phoneSize !== null}
-            >
-              <HomeScreen
-                orientation={orientation}
-                onOpenApp={(id, origin) => {
-                  setOpenOrigin(origin ?? null);
-                  openAppById(id);
-                }}
-                locked={locked}
-                onUnlock={() => setLocked(false)}
-              />
-
-              {/* Persistently mounted Spotify with hover+wheel support */}
-              <motion.div
-                ref={spotifyWrapperRef}
-                animate={
-                  openApp === "spotify"
-                    ? { scale: 1, opacity: 1, pointerEvents: "auto" as const }
-                    : {
-                        scale: 0.08,
-                        opacity: 0,
-                        pointerEvents: "none" as const,
-                      }
-                }
-                initial={{
-                  scale: 0.08,
-                  opacity: 0,
-                  pointerEvents: "none" as const,
-                }}
-                transition={{ type: "spring", stiffness: 480, damping: 36 }}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  zIndex: 10,
-                  borderRadius: "inherit",
-                  overflow: "hidden",
-                }}
-              >
-                <div style={{ position: "absolute", inset: 0 }}>
-                  <SpotifyApp
-                    onClose={() => setOpenApp(null)}
-                    orientation={orientation}
-                  />
-                </div>
-                {/* Spotify home indicator */}
-                <div
-                  onClick={() => setOpenApp(null)}
-                  onWheel={() => setOpenApp(null)}
-                  style={{
-                    position: "absolute",
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    height: 28,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    cursor: "pointer",
-                    zIndex: 20,
-                    paddingBottom: 6,
-                  }}
-                >
-                  <motion.div
-                    animate={{
-                      scaleX: spotifyPillHovered ? 1.35 : 1,
-                      opacity: spotifyPillHovered ? 0.9 : 0.45,
-                    }}
-                    whileTap={{ scaleX: 0.8 }}
-                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                    style={{
-                      width: 120,
-                      height: 5,
-                      borderRadius: 3,
-                      background: "rgba(150,150,150,0.45)",
-                      pointerEvents: "none",
-                    }}
-                  />
-                </div>
-              </motion.div>
-
-              <AnimatePresence>
-                {openApp && openApp !== "spotify" && (
-                  <AppWindow
-                    key={openApp}
-                    appId={openApp}
-                    onClose={() => setOpenApp(null)}
-                    onOpenApp={openAppById}
-                    origin={openOrigin}
-                    orientation={orientation}
-                  />
-                )}
-              </AnimatePresence>
-
-              {/* Visible search affordance: a hidden gesture nobody knows about is not a feature */}
-              {!locked && !openApp && !screenOff && (
-                <button
-                  onClick={() => setSpotlightOpen(true)}
-                  aria-label="Search this iPad"
-                  style={{
-                    position: "absolute",
-                    bottom: 96,
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 6,
-                    zIndex: 30,
-                    border: "none",
-                    cursor: "pointer",
-                    borderRadius: 20,
-                    padding: "6px 14px",
-                    minHeight: 32,
-                    background: "rgba(255,255,255,0.22)",
-                    backdropFilter: "blur(14px)",
-                    WebkitBackdropFilter: "blur(14px)",
-                    color: "white",
-                    fontSize: 13,
-                    fontWeight: 500,
-                    fontFamily: "-apple-system, sans-serif",
-                  }}
-                >
-                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 18 18" fill="none">
-                    <circle cx="7.8" cy="7.8" r="5.6" stroke="white" strokeWidth="2.2" />
-                    <path d="M12 12l4 4" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
-                  </svg>
-                  Search
-                </button>
-              )}
-
-              {/* Control Center opens from the top right corner, where iPadOS puts
-                  it. A trackpad fires no touch events, so this has to be a real
-                  target and not only a swipe. */}
-              {!locked && !screenOff && (
-                <button
-                  onClick={() => {
-                    setSpotlightOpen(false);
-                    setControlCenterOpen(true);
-                  }}
-                  aria-label="Open Control Center"
-                  title="Control Center"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    right: 0,
-                    width: 132,
-                    height: 34,
-                    zIndex: 120,
-                    border: "none",
-                    background: "transparent",
-                    cursor: "pointer",
-                  }}
-                />
-              )}
-
-              {/* Notification Center lives in the other top corner, same reason:
-                  a trackpad never fires the swipe. */}
-              {!locked && !screenOff && (
-                <button
-                  onClick={() => {
-                    setSpotlightOpen(false);
-                    setControlCenterOpen(false);
-                    setNotifCenterOpen(true);
-                  }}
-                  aria-label="Open Notification Center"
-                  title="Notification Center"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: 132,
-                    height: 34,
-                    zIndex: 120,
-                    border: "none",
-                    background: "transparent",
-                    cursor: "pointer",
-                  }}
-                />
-              )}
-
-              <ScreenTimeNotice active={!locked && !screenOff} />
-
-              {/* Brightness is real: it dims the screen the way the slider says it will */}
+              </div>
               <div
+                className="page-label-right"
                 aria-hidden="true"
                 style={{
-                  position: "absolute",
-                  inset: 0,
-                  zIndex: 205,
-                  pointerEvents: "none",
-                  background: "#000",
-                  opacity: 1 - brightness,
-                  transition: "opacity 0.08s linear",
+                  background:
+                    "linear-gradient(20deg, #ffffff 0%, #d8edcc 50%, #8aab84 100%)",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  color: "transparent",
                 }}
-              />
+              >
+                iPad
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-              <ControlCenter
-                open={controlCenterOpen}
-                onClose={() => setControlCenterOpen(false)}
-                brightness={brightness}
-                onBrightness={setBrightness}
-                onOpenSpotify={() => {
-                  setControlCenterOpen(false);
-                  setOpenApp("spotify");
-                }}
-              />
+        {/* iPad wrapper: scale driven by motion value, 3D drag-to-rotate */}
+        <div
+          style={{
+            perspective: 1200,
+            perspectiveOrigin: "center center",
+            position: "relative",
+            zIndex: 10,
+          }}
+        >
+          <motion.div
+            onMouseDown={onIpadMouseDown}
+            onTouchStart={onIpadTouchStart}
+            style={{
+              scale: scaleMotionValue,
+              rotateX: springX,
+              rotateY: springY,
+              filter: dropShadow,
+              cursor: isDragging3D ? "grabbing" : "grab",
+              transformOrigin: "center center",
+              position: "relative",
+              zIndex: 10,
+              flexShrink: 0,
+              opacity: mounted ? 1 : 0,
+              transition: "opacity 0.3s",
+              ...(isPortrait
+                ? {
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 24,
+                  }
+                : {}),
+            }}
+          >
+            {/* Portrait: "Caleb's" above */}
+            <AnimatePresence>
+              {isPortrait && !phoneSize && (
+                <motion.div
+                  key="portrait-label-top"
+                  initial={{ opacity: 0, y: -32 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -32 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 26 }}
+                  aria-hidden="true"
+                  style={calebsPortraitStyle}
+                >
+                  Caleb&apos;s
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-              <NotificationCenter
-                open={notifCenterOpen}
-                onClose={() => setNotifCenterOpen(false)}
-                onOpenApp={openAppById}
-              />
+            {/* iPad frame + invisible resize handles */}
+            <div style={{ position: "relative", flexShrink: 0 }}>
+              <IPadFrame
+                orientation={orientation}
+                onPowerPress={handlePowerPress}
+                size={phoneSize ?? undefined}
+                bare={phoneSize !== null}
+              >
+                <HomeScreen
+                  orientation={orientation}
+                  onOpenApp={(id, origin) => {
+                    setOpenOrigin(origin ?? null);
+                    openAppById(id);
+                  }}
+                  locked={locked}
+                  onUnlock={() => setLocked(false)}
+                />
 
-              <Spotlight
-                open={spotlightOpen}
-                onClose={() => setSpotlightOpen(false)}
-                onOpenApp={openAppById}
-              />
-
-              <AnimatePresence>
-                {screenOff && (
-                  <motion.div
-                    key="screen-off"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    onClick={() => {
-                      setScreenOff(false);
-                      setLocked(true);
-                      setOpenApp(null);
-                    }}
+                {/* Persistently mounted Spotify with hover+wheel support */}
+                <motion.div
+                  ref={spotifyWrapperRef}
+                  animate={
+                    openApp === "spotify"
+                      ? { scale: 1, opacity: 1, pointerEvents: "auto" as const }
+                      : {
+                          scale: 0.08,
+                          opacity: 0,
+                          pointerEvents: "none" as const,
+                        }
+                  }
+                  initial={{
+                    scale: 0.08,
+                    opacity: 0,
+                    pointerEvents: "none" as const,
+                  }}
+                  transition={{ type: "spring", stiffness: 480, damping: 36 }}
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    zIndex: 10,
+                    borderRadius: "inherit",
+                    overflow: "hidden",
+                  }}
+                >
+                  <div style={{ position: "absolute", inset: 0 }}>
+                    <SpotifyApp
+                      onClose={() => setOpenApp(null)}
+                      orientation={orientation}
+                    />
+                  </div>
+                  {/* Spotify home indicator */}
+                  <div
+                    onClick={() => setOpenApp(null)}
+                    onWheel={() => setOpenApp(null)}
                     style={{
                       position: "absolute",
-                      inset: 0,
-                      background: "#000000",
-                      zIndex: 100,
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      height: 28,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                      zIndex: 20,
+                      paddingBottom: 6,
+                    }}
+                  >
+                    <motion.div
+                      animate={{
+                        scaleX: spotifyPillHovered ? 1.35 : 1,
+                        opacity: spotifyPillHovered ? 0.9 : 0.45,
+                      }}
+                      whileTap={{ scaleX: 0.8 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 500,
+                        damping: 30,
+                      }}
+                      style={{
+                        width: 120,
+                        height: 5,
+                        borderRadius: 3,
+                        background: "rgba(150,150,150,0.45)",
+                        pointerEvents: "none",
+                      }}
+                    />
+                  </div>
+                </motion.div>
+
+                <AnimatePresence>
+                  {openApp && openApp !== "spotify" && (
+                    <AppWindow
+                      key={openApp}
+                      appId={openApp}
+                      onClose={() => setOpenApp(null)}
+                      onOpenApp={openAppById}
+                      origin={openOrigin}
+                      orientation={orientation}
+                    />
+                  )}
+                </AnimatePresence>
+
+                {/* Visible search affordance: a hidden gesture nobody knows about is not a feature */}
+                {!locked && !openApp && !screenOff && (
+                  <button
+                    onClick={() => setSpotlightOpen(true)}
+                    aria-label="Search this iPad"
+                    style={{
+                      position: "absolute",
+                      bottom: 96,
+                      left: "50%",
+                      transform: "translateX(-50%)",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 6,
+                      zIndex: 30,
+                      border: "none",
+                      cursor: "pointer",
+                      borderRadius: 20,
+                      padding: "6px 14px",
+                      minHeight: 32,
+                      background: "rgba(255,255,255,0.22)",
+                      backdropFilter: "blur(14px)",
+                      WebkitBackdropFilter: "blur(14px)",
+                      color: "white",
+                      fontSize: 13,
+                      fontWeight: 500,
+                      fontFamily: "-apple-system, sans-serif",
+                    }}
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 18 18"
+                      fill="none"
+                    >
+                      <circle
+                        cx="7.8"
+                        cy="7.8"
+                        r="5.6"
+                        stroke="white"
+                        strokeWidth="2.2"
+                      />
+                      <path
+                        d="M12 12l4 4"
+                        stroke="white"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    Search
+                  </button>
+                )}
+
+                {/* Control Center opens from the top right corner, where iPadOS puts
+                  it. A trackpad fires no touch events, so this has to be a real
+                  target and not only a swipe. */}
+                {!locked && !screenOff && (
+                  <button
+                    onClick={() => {
+                      setSpotlightOpen(false);
+                      setControlCenterOpen(true);
+                    }}
+                    aria-label="Open Control Center"
+                    title="Control Center"
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      right: 0,
+                      width: 132,
+                      height: 34,
+                      zIndex: 120,
+                      border: "none",
+                      background: "transparent",
                       cursor: "pointer",
                     }}
                   />
                 )}
-              </AnimatePresence>
-            </IPadFrame>
 
-            {/* Invisible resize handles: all 4 corners */}
-            {(["tl", "tr", "bl", "br"] as const).map((corner) => (
-              <div
-                key={corner}
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  resizeDragRef.current = {
-                    active: true,
-                    startX: e.clientX,
-                    startY: e.clientY,
-                    startScale: scaleMotionValue.get(),
-                    corner,
-                  };
-                }}
-                style={{
-                  position: "absolute",
-                  ...(corner === "tl"
-                    ? { top: -16, left: -16 }
-                    : corner === "tr"
-                      ? { top: -16, right: -16 }
-                      : corner === "bl"
-                        ? { bottom: -16, left: -16 }
-                        : { bottom: -16, right: -16 }),
-                  width: 32,
-                  height: 32,
-                  cursor:
-                    corner === "tl" || corner === "br"
-                      ? "nwse-resize"
-                      : "nesw-resize",
-                  zIndex: 20,
-                }}
-              />
-            ))}
-          </div>
+                {/* Notification Center lives in the other top corner, same reason:
+                  a trackpad never fires the swipe. */}
+                {!locked && !screenOff && (
+                  <button
+                    onClick={() => {
+                      setSpotlightOpen(false);
+                      setControlCenterOpen(false);
+                      setNotifCenterOpen(true);
+                    }}
+                    aria-label="Open Notification Center"
+                    title="Notification Center"
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: 132,
+                      height: 34,
+                      zIndex: 120,
+                      border: "none",
+                      background: "transparent",
+                      cursor: "pointer",
+                    }}
+                  />
+                )}
 
-          {/* Portrait: "iPad" below */}
-          <AnimatePresence>
-            {isPortrait && !phoneSize && (
-              <motion.div
-                key="portrait-label-bottom"
-                initial={{ opacity: 0, y: 32 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 32 }}
-                transition={{ type: "spring", stiffness: 280, damping: 26 }}
-                aria-hidden="true"
-                style={iPadPortraitStyle}
-              >
-                iPad
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+                <ScreenTimeNotice active={!locked && !screenOff} />
+
+                {/* Brightness is real: it dims the screen the way the slider says it will */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    zIndex: 205,
+                    pointerEvents: "none",
+                    background: "#000",
+                    opacity: 1 - brightness,
+                    transition: "opacity 0.08s linear",
+                  }}
+                />
+
+                <ControlCenter
+                  open={controlCenterOpen}
+                  onClose={() => setControlCenterOpen(false)}
+                  brightness={brightness}
+                  onBrightness={setBrightness}
+                  onOpenSpotify={() => {
+                    setControlCenterOpen(false);
+                    setOpenApp("spotify");
+                  }}
+                />
+
+                <NotificationCenter
+                  open={notifCenterOpen}
+                  onClose={() => setNotifCenterOpen(false)}
+                  onOpenApp={openAppById}
+                />
+
+                <Spotlight
+                  open={spotlightOpen}
+                  onClose={() => setSpotlightOpen(false)}
+                  onOpenApp={openAppById}
+                />
+
+                <AnimatePresence>
+                  {screenOff && (
+                    <motion.div
+                      key="screen-off"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      onClick={() => {
+                        setScreenOff(false);
+                        setLocked(true);
+                        setOpenApp(null);
+                      }}
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        background: "#000000",
+                        zIndex: 100,
+                        cursor: "pointer",
+                      }}
+                    />
+                  )}
+                </AnimatePresence>
+              </IPadFrame>
+
+              {/* Invisible resize handles: all 4 corners */}
+              {(["tl", "tr", "bl", "br"] as const).map((corner) => (
+                <div
+                  key={corner}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    resizeDragRef.current = {
+                      active: true,
+                      startX: e.clientX,
+                      startY: e.clientY,
+                      startScale: scaleMotionValue.get(),
+                      corner,
+                    };
+                  }}
+                  style={{
+                    position: "absolute",
+                    ...(corner === "tl"
+                      ? { top: -16, left: -16 }
+                      : corner === "tr"
+                        ? { top: -16, right: -16 }
+                        : corner === "bl"
+                          ? { bottom: -16, left: -16 }
+                          : { bottom: -16, right: -16 }),
+                    width: 32,
+                    height: 32,
+                    cursor:
+                      corner === "tl" || corner === "br"
+                        ? "nwse-resize"
+                        : "nesw-resize",
+                    zIndex: 20,
+                  }}
+                />
+              ))}
+            </div>
+
+            {/* Portrait: "iPad" below */}
+            <AnimatePresence>
+              {isPortrait && !phoneSize && (
+                <motion.div
+                  key="portrait-label-bottom"
+                  initial={{ opacity: 0, y: 32 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 32 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 26 }}
+                  aria-hidden="true"
+                  style={iPadPortraitStyle}
+                >
+                  iPad
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </div>
       </div>
-    </div>
     </MotionConfig>
   );
 }

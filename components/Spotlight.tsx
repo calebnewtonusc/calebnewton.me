@@ -8,7 +8,6 @@ import {
   organizations,
   education,
   personalSettings,
-  health,
   mentors,
   profile,
   type AppId,
@@ -26,9 +25,16 @@ function buildIndex(): Hit[] {
   const out: Hit[] = [];
   const nameFor = (id: AppId) => apps.find((a) => a.id === id)?.name ?? id;
 
-  apps.forEach((a) =>
-    out.push({ app: a.id, appName: "App", title: a.name, detail: "Open the app" }),
-  );
+  apps
+    .filter((a) => !a.folder)
+    .forEach((a) =>
+      out.push({
+        app: a.id,
+        appName: "App",
+        title: a.name,
+        detail: "Open the app",
+      }),
+    );
 
   experience.forEach((e) =>
     out.push({
@@ -55,26 +61,6 @@ function buildIndex(): Hit[] {
       title: e.school,
       detail: e.degree || e.period,
     }),
-  );
-
-  health.chapters.forEach((c) =>
-    out.push({
-      app: "health",
-      appName: nameFor("health"),
-      title: c.title,
-      detail: c.quote,
-    }),
-  );
-
-  health.categories.forEach((c) =>
-    c.items.forEach((i) =>
-      out.push({
-        app: "health",
-        appName: `${nameFor("health")} · ${c.name}`,
-        title: i.label,
-        detail: i.value,
-      }),
-    ),
   );
 
   personalSettings.forEach((sec) =>
@@ -215,9 +201,26 @@ export default function Spotlight({
                 padding: "11px 14px",
               }}
             >
-              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none">
-                <circle cx="7.8" cy="7.8" r="5.6" stroke="#8e8e93" strokeWidth="1.9" />
-                <path d="M12 12l4 4" stroke="#8e8e93" strokeWidth="1.9" strokeLinecap="round" />
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 18 18"
+                fill="none"
+              >
+                <circle
+                  cx="7.8"
+                  cy="7.8"
+                  r="5.6"
+                  stroke="#8e8e93"
+                  strokeWidth="1.9"
+                />
+                <path
+                  d="M12 12l4 4"
+                  stroke="#8e8e93"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                />
               </svg>
               <input
                 ref={inputRef}
@@ -271,8 +274,10 @@ export default function Spotlight({
                       cursor: "pointer",
                       font: "inherit",
                       padding: "10px 14px",
-                      background: i === active ? "rgba(0,122,255,0.12)" : "transparent",
-                      borderTop: i === 0 ? "none" : "0.5px solid var(--separator)",
+                      background:
+                        i === active ? "rgba(0,122,255,0.12)" : "transparent",
+                      borderTop:
+                        i === 0 ? "none" : "0.5px solid var(--separator)",
                     }}
                   >
                     <span style={{ minWidth: 0 }}>
