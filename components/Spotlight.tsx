@@ -94,7 +94,8 @@ function buildIndex(): Hit[] {
     }),
   );
 
-  return out;
+  // Apps mid-update stay out of search: a hit would open nothing.
+  return out.filter((h) => !apps.find((a) => a.id === h.app)?.updating);
 }
 
 export default function Spotlight({

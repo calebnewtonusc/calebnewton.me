@@ -3,7 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { apps, notifications as SEED, type AppId, type NotificationDef } from "@/data/content";
+import { apps, notifications as ALL_NOTES, type AppId, type NotificationDef } from "@/data/content";
+
+// An app that is mid-update gets no notifications: there is nothing to open.
+const SEED = ALL_NOTES.filter((n) => !apps.find((a) => a.id === n.app)?.updating);
 import { useClock } from "./useClock";
 
 interface Props {

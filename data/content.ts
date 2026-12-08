@@ -1059,7 +1059,8 @@ export type AppId =
   | "microbots"
   | "parkermanley"
   | "askforthefire"
-  | "crowninstitute";
+  | "crowninstitute"
+  | "inprogress";
 
 export interface AppDef {
   id: AppId;
@@ -1086,6 +1087,13 @@ export const apps: AppDef[] = [
     gradient: ["#8E8E93", "#636366"],
   },
   {
+    id: "inprogress",
+    name: "In Progress",
+    emoji: "P",
+    gradient: ["#3A3A3C", "#1C1C1E"],
+    folder: ["work", "files", "photos", "health"],
+  },
+  {
     id: "health",
     name: "Health",
     emoji: "H",
@@ -1102,6 +1110,10 @@ export const apps: AppDef[] = [
     emoji: "W",
     icon: "/assets/icons/googledocs.png",
     gradient: ["#4285F4", "#2962FF"],
+    updating: {
+      title: "Work is updating",
+      message: "It used to read like a resume. Not anymore.",
+    },
   },
   {
     id: "receipts",
@@ -1139,6 +1151,10 @@ export const apps: AppDef[] = [
     emoji: "F",
     icon: "/assets/icons/organizations.png",
     gradient: ["#007AFF", "#5AC8FA"],
+    updating: {
+      title: "Organizations is updating",
+      message: "Not everything here made the cut.",
+    },
   },
   {
     id: "photos",
@@ -1146,6 +1162,10 @@ export const apps: AppDef[] = [
     emoji: "P",
     icon: "/assets/icons/photos.webp",
     gradient: ["#34C759", "#248A3D"],
+    updating: {
+      title: "Photos is updating",
+      message: "Still developing.",
+    },
   },
   {
     id: "contact",
@@ -1303,7 +1323,8 @@ export const folderedApps: AppId[] = apps.flatMap((a) => a.folder ?? []);
 // The dock holds the overflow: on a phone the grid shows two icons a row and
 // does not scroll, so a 15th grid icon pushed RYM under the dock at 390x844.
 // Folders keep it under that: Receipts (the things Caleb built) takes Ideas'
-// old grid slot, and Taste (RYM, Letterboxd, Substack) sits in the dock.
+// old grid slot, In Progress (the apps mid-update) takes Health's, and Taste
+// (RYM, Letterboxd, Substack) sits in the dock.
 export const dockApps: AppId[] = [
   "calendar",
   "linkedin",

@@ -117,7 +117,7 @@ function ContextMenu({
   onClose: () => void;
   onOpen: () => void;
 }) {
-  const actions = QUICK_ACTIONS[app.id] ?? [];
+  const actions = app.updating ? [] : (QUICK_ACTIONS[app.id] ?? []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
