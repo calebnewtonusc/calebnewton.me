@@ -1060,7 +1060,7 @@ export type AppId =
   | "parkermanley"
   | "askforthefire"
   | "crowninstitute"
-  | "inprogress";
+  | "firmfoundation";
 
 export interface AppDef {
   id: AppId;
@@ -1085,13 +1085,6 @@ export const apps: AppDef[] = [
     emoji: "S",
     icon: "/assets/icons/settingsapp.png",
     gradient: ["#8E8E93", "#636366"],
-  },
-  {
-    id: "inprogress",
-    name: "In Progress",
-    emoji: "P",
-    gradient: ["#3A3A3C", "#1C1C1E"],
-    folder: ["work", "files", "photos", "health"],
   },
   {
     id: "health",
@@ -1180,6 +1173,10 @@ export const apps: AppDef[] = [
     emoji: "S",
     icon: "/assets/icons/spotify.png",
     gradient: ["#1DB954", "#157A37"],
+    updating: {
+      title: "Spotify is updating",
+      message: "The queue is being reshuffled.",
+    },
   },
   {
     id: "mentors",
@@ -1187,6 +1184,10 @@ export const apps: AppDef[] = [
     emoji: "M",
     icon: "/assets/icons/mentors.png",
     gradient: ["#FF9500", "#FF3B30"],
+    updating: {
+      title: "Mentors is updating",
+      message: "A few names are being added.",
+    },
   },
   {
     id: "bible",
@@ -1201,6 +1202,10 @@ export const apps: AppDef[] = [
     emoji: "C",
     icon: "/assets/icons/chatgpt.png",
     gradient: ["#10A37F", "#1A7F64"],
+    updating: {
+      title: "CalebGPT is updating",
+      message: "It knew too much. Retraining.",
+    },
   },
   {
     id: "youtube",
@@ -1309,6 +1314,14 @@ export const apps: AppDef[] = [
     gradient: ["#14213D", "#E0A02E"],
   },
   {
+    id: "firmfoundation",
+    name: "Firm Foundation",
+    emoji: "F",
+    icon: "/assets/logos/firmfoundation.png",
+    gradient: ["#EEEAE3", "#2347D6"],
+    external: "https://firmfoundation.tech/watch",
+  },
+  {
     id: "taste",
     name: "Taste",
     emoji: "T",
@@ -1323,9 +1336,10 @@ export const folderedApps: AppId[] = apps.flatMap((a) => a.folder ?? []);
 // The dock holds the overflow: on a phone the grid shows two icons a row and
 // does not scroll, so a 15th grid icon pushed RYM under the dock at 390x844.
 // Folders keep it under that: Shipped (the things Caleb built) takes Ideas'
-// old grid slot, In Progress (the apps mid-update) takes Health's, and Taste
-// (RYM, Letterboxd, Substack) sits in the dock.
+// old grid slot and Taste (RYM, Letterboxd, Substack) sits in the dock. The
+// overhaul widget takes four cells, so the grid holds 12 icons beside it.
 export const dockApps: AppId[] = [
+  "firmfoundation",
   "calendar",
   "linkedin",
   "github",

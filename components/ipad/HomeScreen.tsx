@@ -406,27 +406,27 @@ export default function HomeScreen({
   const nonDockApps = apps.filter(
     (app) => !dockApps.includes(app.id) && !folderedApps.includes(app.id),
   );
-  const gridItems: (AppDef | null)[] = isLandscape
-    ? (() => {
-        const result: (AppDef | null)[] = [];
-        for (const app of nonDockApps) {
-          if (result.length % 5 === 2) result.push(null);
-          result.push(app);
-        }
-        return result;
-      })()
-    : (() => {
-        const result: (AppDef | null)[] = [];
-        for (const app of nonDockApps) {
-          const col = result.length % 4;
-          if (col === 1) {
-            result.push(null);
-            result.push(null);
-          }
-          result.push(app);
-        }
-        return result;
-      })();
+  // Every icon gets an explicit cell. The middle column (or two, in portrait)
+  // stays clear so the photo's face shows. In landscape the overhaul widget
+  // owns the top left 2 by 2; in portrait it is a pill above the grid, since
+  // 7 rows ran under the dock on a 375x667 phone.
+  const clearCols = isLandscape ? [2] : [1, 2];
+  const widgetCells = isLandscape ? ["0-0", "0-1", "1-0", "1-1"] : [];
+  const gridItems: { app: AppDef; row: number; col: number }[] = [];
+  {
+    let cell = 0;
+    for (const app of nonDockApps) {
+      for (;;) {
+        const row = Math.floor(cell / cols);
+        const col = cell % cols;
+        cell++;
+        if (clearCols.includes(col) || widgetCells.includes(`${row}-${col}`))
+          continue;
+        gridItems.push({ app, row, col });
+        break;
+      }
+    }
+  }
 
   const [heldApp, setHeldApp] = useState<{ app: AppDef; rect: DOMRect } | null>(
     null,
@@ -783,6 +783,16 @@ export default function HomeScreen({
             overflow: "hidden",
           }}
         >
+          {!isLandscape && (
+            <OverhaulWidget
+              pill
+              onOpen={() => {
+                const shipped = apps.find((a) => a.id === "receipts");
+                if (shipped) setOpenFolder(shipped);
+              }}
+              style={{ position: "absolute", top: 8, left: 0, right: 0, marginInline: "auto", width: "fit-content", zIndex: 3 }}
+            />
+          )}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -795,26 +805,28 @@ export default function HomeScreen({
               alignContent: "start",
             }}
           >
-            {gridItems.map((app, i) =>
-              app === null ? (
-                <div
-                  key={`spacer-${i}`}
-                  style={{
-                    width: iconSize + 20,
-                    height: iconSize + 24,
-                    visibility: "hidden",
-                  }}
-                />
-              ) : (
+            {isLandscape && (
+              <OverhaulWidget
+                onOpen={() => {
+                  const shipped = apps.find((a) => a.id === "receipts");
+                  if (shipped) setOpenFolder(shipped);
+                }}
+                style={{ gridRow: "1 / span 2", gridColumn: "1 / span 2" }}
+              />
+            )}
+            {gridItems.map(({ app, row, col }) => (
+              <div
+                key={app.id}
+                style={{ gridRow: row + 1, gridColumn: col + 1 }}
+              >
                 <AppIcon
-                  key={app.id}
                   app={app}
                   size={iconSize}
                   onTap={(rect) => handleOpen(app, rect)}
                   onHold={(rect) => setHeldApp({ app, rect })}
                 />
-              ),
-            )}
+              </div>
+            ))}
           </motion.div>
         </div>
 
@@ -950,6 +962,114 @@ function UpdatingVeil({ size }: { size: number }) {
         />
       </svg>
     </div>
+  );
+}
+
+/* A home screen widget saying the iPad is mid-overhaul. Frosted like the
+   folders, one orange signal, and a bar that keeps working. Tapping it opens
+   Shipped, the part that is done. On a phone it shrinks to a pill above the
+   grid, so the icons keep their six rows. */
+function OverhaulWidget({
+  pill = false,
+  onOpen,
+  style,
+}: {
+  pill?: boolean;
+  onOpen: () => void;
+  style?: React.CSSProperties;
+}) {
+  const glass: React.CSSProperties = {
+    border: "0.5px solid rgba(255,255,255,0.35)",
+    background: "rgba(20,20,22,0.42)",
+    backdropFilter: "blur(24px) saturate(1.6)",
+    WebkitBackdropFilter: "blur(24px) saturate(1.6)",
+    color: "white",
+    cursor: "pointer",
+    font: "inherit",
+    fontFamily: "-apple-system, BlinkMacSystemFont, sans-serif",
+  };
+  const kicker = (
+    <span
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 6,
+        fontSize: 11,
+        fontWeight: 700,
+        letterSpacing: 1.1,
+        textTransform: "uppercase",
+        color: "#FF9F0A",
+        flexShrink: 0,
+      }}
+    >
+      <span className="overhaul-dot" aria-hidden />
+      Overhaul
+    </span>
+  );
+  const bar = (
+    <span className="overhaul-track" aria-hidden style={pill ? { width: 54, flexShrink: 0 } : undefined}>
+      <span className="overhaul-bar" />
+    </span>
+  );
+
+  if (pill) {
+    return (
+      <motion.button
+        type="button"
+        onClick={onOpen}
+        aria-label="Site overhaul in progress. Open Shipped"
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: "spring", stiffness: 500, damping: 30 }}
+        style={{
+          ...glass,
+          ...style,
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          height: 32,
+          padding: "0 14px",
+          borderRadius: 16,
+        }}
+      >
+        {kicker}
+        <span style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>Being rebuilt</span>
+        {bar}
+      </motion.button>
+    );
+  }
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onOpen}
+      aria-label="Site overhaul in progress. Open Shipped"
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+      style={{
+        ...glass,
+        ...style,
+        alignSelf: "stretch",
+        justifySelf: "stretch",
+        margin: "0 10px 22px",
+        padding: "16px 18px",
+        borderRadius: 26,
+        textAlign: "left",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+      }}
+    >
+      {kicker}
+      <span style={{ fontSize: 21, fontWeight: 700, lineHeight: 1.15, letterSpacing: -0.3 }}>
+        This iPad is being rebuilt.
+      </span>
+      <span style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {bar}
+        <span style={{ fontSize: 13, color: "rgba(255,255,255,0.72)", lineHeight: 1.3 }}>
+          Most apps are updating. Shipped is open.
+        </span>
+      </span>
+    </motion.button>
   );
 }
 

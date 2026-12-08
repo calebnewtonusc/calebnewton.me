@@ -505,3 +505,36 @@ body {
   .project-open:hover { filter: brightness(1.12); }
   .project-link-row:hover { background: #E8E8ED !important; }
 }
+
+/* Overhaul widget on the home screen */
+.overhaul-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF9F0A;
+  animation: overhaul-pulse 1.6s ease-in-out infinite;
+}
+.overhaul-track {
+  position: relative;
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.overhaul-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  animation: overhaul-sweep 2.4s linear infinite;
+}
+@keyframes overhaul-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes overhaul-sweep { from { transform: translateX(-100%); } to { transform: translateX(270%); } }
+@media (prefers-reduced-motion: reduce) {
+  .overhaul-dot, .overhaul-bar { animation: none; }
+  .overhaul-bar { transform: translateX(60%); }
+}
