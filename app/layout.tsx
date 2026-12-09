@@ -92,6 +92,8 @@ export default function RootLayout({
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "75ad958a36e541c08a34160483f5ca15"}'
         />
+        {/* Records visits, never anything typed. See next.config. */}
+        <script defer src="/visits/t.js" data-site="me" data-parts=".app-window" />
       </head>
       <body>
         <a href="#ipad" className="skip-link">

@@ -158,6 +158,7 @@ export default function CalebGPTApp() {
       {/* ── Messages ── */}
       <div
         className="ios-scroll"
+        data-private // what visitors type is never recorded
         style={{ flex: 1, overflowY: "auto", padding: "16px 16px 8px", display: "flex", flexDirection: "column" }}
       >
         {/* Empty state */}

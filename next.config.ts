@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
     qualities: [75, 90, 92, 95],
   },
 
+  // Visit counts for this site (private repo calebnewtonusc/visit-log). Served from our
+  // own address, so the page still loads nothing third-party.
+  async rewrites() {
+    return ["t.js", "e"].map((f) => ({
+      source: `/visits/${f}`,
+      destination: `https://visit-log.up.railway.app/${f}`,
+    }));
+  },
+
   // Aggressive caching for static assets - icons and images load once then serve from cache
   async headers() {
     return [
