@@ -5,7 +5,13 @@ export const metadata: Metadata = {
   title: "Caleb Newton",
   description:
     "Caleb Newton. Autistic Jesus follower and USC sophomore at the Iovine & Young Academy. Co-Founder of Firm Foundation, church websites with Gavin Munroe.",
-  keywords: ["Caleb Newton", "USC", "Iovine & Young Academy", "Firm Foundation", "Trojan Tech Solutions"],
+  keywords: [
+    "Caleb Newton",
+    "USC",
+    "Iovine & Young Academy",
+    "Firm Foundation",
+    "Trojan Tech Solutions",
+  ],
   authors: [{ name: "Caleb Newton" }],
   icons: {
     icon: "/favicon.png",
@@ -13,7 +19,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Caleb Newton",
-    description: "Autistic Jesus follower. USC Iovine & Young Academy. Co-Founder of Firm Foundation, church websites with Gavin Munroe.",
+    description:
+      "Autistic Jesus follower. USC Iovine & Young Academy. Co-Founder of Firm Foundation, church websites with Gavin Munroe.",
     url: "https://calebnewton.me",
     siteName: "Caleb Newton",
     type: "website",
@@ -21,7 +28,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Caleb Newton",
-    description: "Autistic Jesus follower. USC Iovine & Young Academy. Co-Founder of Firm Foundation, church websites with Gavin Munroe.",
+    description:
+      "Autistic Jesus follower. USC Iovine & Young Academy. Co-Founder of Firm Foundation, church websites with Gavin Munroe.",
   },
 };
 
@@ -49,7 +57,11 @@ export default function RootLayout({
               url: "https://calebnewton.me",
               image: "https://calebnewton.me/assets/CalebAtUSC.jpg",
               jobTitle: "Founding GTM & Product Lead",
-              worksFor: { "@type": "Organization", name: "Firm Foundation Technologies", url: "https://firmfoundation.tech" },
+              worksFor: {
+                "@type": "Organization",
+                name: "Firm Foundation Technologies",
+                url: "https://firmfoundation.tech",
+              },
               alumniOf: {
                 "@type": "CollegeOrUniversity",
                 name: "University of Southern California, Iovine & Young Academy",
@@ -73,6 +85,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `console.log("%cYou opened the console.","font:600 16px -apple-system,sans-serif");console.log("Which means you are the kind of person I built this for.\\nThe source is at github.com/calebnewtonusc/Caleb-Newton-Personal-Website-iPad\\nIf you want to argue with any of it: calebnew@usc.edu");`,
           }}
+        />
+        {/* Cloudflare Web Analytics: no cookies, works on any host */}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "75ad958a36e541c08a34160483f5ca15"}'
         />
       </head>
       <body>
